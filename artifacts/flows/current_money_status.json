@@ -1,0 +1,1042 @@
+{
+  "wallets": [
+    {
+      "address": "0x1b748b680373a1dd70a2319261328cab2a6f644c",
+      "status": "arbitrum_aave_position_still_open",
+      "ethereum": {
+        "address": "0x1b748b680373a1dd70a2319261328cab2a6f644c",
+        "native_balance": 0.04670709302160534,
+        "nonce": 4,
+        "token_balances": {
+          "rsETH": 0.0,
+          "WETH": 0.0,
+          "wstETH": 0.0,
+          "aEthrsETH": 0.0,
+          "varDebtWETH": 0.0
+        },
+        "tx_summary": {
+          "outgoing_count": 3,
+          "counterparty_counts": {
+            "unknown": 3
+          },
+          "notable_outgoing": [],
+          "direct_cashout_signals": [],
+          "last_outgoing_tx": null
+        },
+        "status": "arbitrum_aave_position_still_open"
+      },
+      "arbitrum": {
+        "address": "0x1b748b680373a1dd70a2319261328cab2a6f644c",
+        "native_balance": 0.003193366796380818,
+        "nonce": 9,
+        "token_balances": {
+          "rsETH": 0.0,
+          "aArbrsETH": 8000.0,
+          "varDebtArbWETH": 7880.52915275542
+        },
+        "tx_summary": {
+          "outgoing_count": 9,
+          "counterparty_counts": {
+            "Aave V3 Arbitrum Pool": 1,
+            "Consolidation wallet": 2,
+            "MetaBridge Arbitrum": 1,
+            "WrappedTokenGatewayV3 Arbitrum": 1,
+            "unknown": 4
+          },
+          "notable_outgoing": [
+            {
+              "tx_hash": "0x0ed6ed8557b028da55f3982dcd1e0b86767cb95b24199f75059ea8701ccb0dd7",
+              "to": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
+              "to_label": "Aave V3 Arbitrum Pool",
+              "method_id": "0xac9650d8",
+              "method_label": "multicall",
+              "value_eth": 0.0,
+              "block_number": 453861099,
+              "timestamp": 1776534795
+            },
+            {
+              "tx_hash": "0x76a2b9fc64e7898a9fba2790ff4aeea6f22316a4a1f30c030303ba2ff2c7080d",
+              "to": "0x5283beced7adf6d003225c13896e536f2d4264ff",
+              "to_label": "WrappedTokenGatewayV3 Arbitrum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 453861332,
+              "timestamp": 1776534854
+            },
+            {
+              "tx_hash": "0x21863a669d08805acf5b4d663c750bfbe538baa0050f3dbd1eb09ed0fb99ad89",
+              "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+              "to_label": "Consolidation wallet",
+              "method_id": "0x",
+              "method_label": "0x",
+              "value_eth": 7877.0,
+              "block_number": 453862396,
+              "timestamp": 1776535128
+            },
+            {
+              "tx_hash": "0x8b98715f8787259d921014db8b1017c6b3eadaf1973bdd7c3e12c48976a2b7d5",
+              "to": "0x23981fc34e69eedfe2bd9a0a9fcb0719fe09dbfc",
+              "to_label": "MetaBridge Arbitrum",
+              "method_id": "0x3ce33bff",
+              "method_label": "metabridge",
+              "value_eth": 0.5,
+              "block_number": 453869238,
+              "timestamp": 1776536886
+            },
+            {
+              "tx_hash": "0x8c215e509357acbc7cfc6cf689eb1fd60b3dc3d01c8bf0d3fe58ed35ee20f45f",
+              "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+              "to_label": "Consolidation wallet",
+              "method_id": "0x",
+              "method_label": "0x",
+              "value_eth": 0.39,
+              "block_number": 453885154,
+              "timestamp": 1776540866
+            }
+          ],
+          "direct_cashout_signals": [],
+          "last_outgoing_tx": {
+            "tx_hash": "0x8c215e509357acbc7cfc6cf689eb1fd60b3dc3d01c8bf0d3fe58ed35ee20f45f",
+            "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+            "to_label": "Consolidation wallet",
+            "method_id": "0x",
+            "method_label": "0x",
+            "value_eth": 0.39,
+            "block_number": 453885154,
+            "timestamp": 1776540866
+          }
+        },
+        "status": "arbitrum_aave_position_still_open"
+      }
+    },
+    {
+      "address": "0x1f4c1c2e610f089d6914c4448e6f21cb0db3adef",
+      "status": "mainnet_aave_position_still_open",
+      "ethereum": {
+        "address": "0x1f4c1c2e610f089d6914c4448e6f21cb0db3adef",
+        "native_balance": 0.010663382470942905,
+        "nonce": 11,
+        "token_balances": {
+          "rsETH": 0.0,
+          "WETH": 0.0,
+          "wstETH": 0.0,
+          "aEthrsETH": 53000.000000237254,
+          "varDebtWETH": 52460.903838900136
+        },
+        "tx_summary": {
+          "outgoing_count": 11,
+          "counterparty_counts": {
+            "Aave V3 Ethereum Pool": 4,
+            "Consolidation wallet": 1,
+            "WETH Gateway Ethereum": 4,
+            "unknown": 2
+          },
+          "notable_outgoing": [
+            {
+              "tx_hash": "0x9a7df4837aa8ca1e22f3f40ffee2fa583e9f0e1e31c970c4d34070e01038057d",
+              "to": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+              "to_label": "Aave V3 Ethereum Pool",
+              "method_id": "0xac9650d8",
+              "method_label": "multicall",
+              "value_eth": 0.0,
+              "block_number": 24908301,
+              "timestamp": 1776533927
+            },
+            {
+              "tx_hash": "0xdac71a69422da4436307ac962e5067c4838ac63da75379b2ee896f9a9f1bd0b5",
+              "to": "0xd01607c3c5ecaba394d8be377a08590149325722",
+              "to_label": "WETH Gateway Ethereum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 24908307,
+              "timestamp": 1776534011
+            },
+            {
+              "tx_hash": "0x3fa3e894a788568190b0da0f1869320b34a02034419615449daad004b24082d0",
+              "to": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+              "to_label": "Aave V3 Ethereum Pool",
+              "method_id": "0x617ba037",
+              "method_label": "supply",
+              "value_eth": 0.0,
+              "block_number": 24908310,
+              "timestamp": 1776534047
+            },
+            {
+              "tx_hash": "0xbcbc76d167152f63561be5ffb9c6f72a840f20a01c8f94979ba484e226263b3f",
+              "to": "0xd01607c3c5ecaba394d8be377a08590149325722",
+              "to_label": "WETH Gateway Ethereum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 24908313,
+              "timestamp": 1776534083
+            },
+            {
+              "tx_hash": "0xc73c9e7e41c41f9bc7d8b42456490af723b761ef22c6a196c7a674a3f4bb7e0e",
+              "to": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+              "to_label": "Aave V3 Ethereum Pool",
+              "method_id": "0x617ba037",
+              "method_label": "supply",
+              "value_eth": 0.0,
+              "block_number": 24908316,
+              "timestamp": 1776534119
+            },
+            {
+              "tx_hash": "0x2d464e2df042de474ec17ae48b03ba623295215668670911f1783e33acd263fb",
+              "to": "0xd01607c3c5ecaba394d8be377a08590149325722",
+              "to_label": "WETH Gateway Ethereum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 24908319,
+              "timestamp": 1776534155
+            },
+            {
+              "tx_hash": "0xc295f4cd51fdd7d76f64cb7993aba0630769c032190a70835666516825840fc6",
+              "to": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+              "to_label": "Aave V3 Ethereum Pool",
+              "method_id": "0x617ba037",
+              "method_label": "supply",
+              "value_eth": 0.0,
+              "block_number": 24908322,
+              "timestamp": 1776534191
+            },
+            {
+              "tx_hash": "0x5e2d5c6c8edd7eac05fca9481127863650cab33ead79edcf6be0d2239002868f",
+              "to": "0xd01607c3c5ecaba394d8be377a08590149325722",
+              "to_label": "WETH Gateway Ethereum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 24908325,
+              "timestamp": 1776534227
+            },
+            {
+              "tx_hash": "0xe21c3603917d55641267b12b9a4539e6fa48f2b5b40f7afb50c0e6d46ce4d7f6",
+              "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+              "to_label": "Consolidation wallet",
+              "method_id": "0x",
+              "method_label": "0x",
+              "value_eth": 52440.67611135197,
+              "block_number": 24908330,
+              "timestamp": 1776534287
+            }
+          ],
+          "direct_cashout_signals": [],
+          "last_outgoing_tx": {
+            "tx_hash": "0xe21c3603917d55641267b12b9a4539e6fa48f2b5b40f7afb50c0e6d46ce4d7f6",
+            "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+            "to_label": "Consolidation wallet",
+            "method_id": "0x",
+            "method_label": "0x",
+            "value_eth": 52440.67611135197,
+            "block_number": 24908330,
+            "timestamp": 1776534287
+          }
+        },
+        "status": "mainnet_aave_position_still_open"
+      },
+      "arbitrum": {
+        "address": "0x1f4c1c2e610f089d6914c4448e6f21cb0db3adef",
+        "native_balance": 0.0,
+        "nonce": 0,
+        "token_balances": {
+          "rsETH": 0.0,
+          "aArbrsETH": 0.0,
+          "varDebtArbWETH": 0.0
+        },
+        "tx_summary": {
+          "outgoing_count": 0,
+          "counterparty_counts": {},
+          "notable_outgoing": [],
+          "direct_cashout_signals": [],
+          "last_outgoing_tx": null
+        },
+        "status": "mainnet_aave_position_still_open"
+      }
+    },
+    {
+      "address": "0x8d11aeac74267dd5c56d371bf4ae1afa174c2d49",
+      "status": "open_aave_positions_on_both_chains",
+      "ethereum": {
+        "address": "0x8d11aeac74267dd5c56d371bf4ae1afa174c2d49",
+        "native_balance": 0.010672234834669503,
+        "nonce": 8,
+        "token_balances": {
+          "rsETH": 0.0,
+          "WETH": 0.0,
+          "wstETH": 0.0,
+          "aEthrsETH": 400.0000000017855,
+          "varDebtWETH": 394.06858271945623
+        },
+        "tx_summary": {
+          "outgoing_count": 8,
+          "counterparty_counts": {
+            "Aave V3 Ethereum Pool": 1,
+            "Consolidation wallet": 1,
+            "WETH Gateway Ethereum": 1,
+            "unknown": 5
+          },
+          "notable_outgoing": [
+            {
+              "tx_hash": "0x78a1edff5f7d21ccc9414bdc3e1aeb0efbffbbc7ed22ad2a79717793b90d892d",
+              "to": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+              "to_label": "Aave V3 Ethereum Pool",
+              "method_id": "0xac9650d8",
+              "method_label": "multicall",
+              "value_eth": 0.0,
+              "block_number": 24908358,
+              "timestamp": 1776534623
+            },
+            {
+              "tx_hash": "0x96825137f27847f607a5c4011d99d53f6b26ab58aae6e175f81474bdec6959b5",
+              "to": "0xd01607c3c5ecaba394d8be377a08590149325722",
+              "to_label": "WETH Gateway Ethereum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 24908370,
+              "timestamp": 1776534767
+            },
+            {
+              "tx_hash": "0x39c062498d6e9ffe09d308f3951d3c3abeb3d5faff878e8f73799921317271e1",
+              "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+              "to_label": "Consolidation wallet",
+              "method_id": "0x",
+              "method_label": "0x",
+              "value_eth": 394.01140539259814,
+              "block_number": 24908604,
+              "timestamp": 1776537587
+            }
+          ],
+          "direct_cashout_signals": [],
+          "last_outgoing_tx": {
+            "tx_hash": "0x39c062498d6e9ffe09d308f3951d3c3abeb3d5faff878e8f73799921317271e1",
+            "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+            "to_label": "Consolidation wallet",
+            "method_id": "0x",
+            "method_label": "0x",
+            "value_eth": 394.01140539259814,
+            "block_number": 24908604,
+            "timestamp": 1776537587
+          }
+        },
+        "status": "open_aave_positions_on_both_chains"
+      },
+      "arbitrum": {
+        "address": "0x8d11aeac74267dd5c56d371bf4ae1afa174c2d49",
+        "native_balance": 9.171394707862e-05,
+        "nonce": 24,
+        "token_balances": {
+          "rsETH": 8.1905225048e-08,
+          "aArbrsETH": 1024.428942918095,
+          "varDebtArbWETH": 28.68938968003515
+        },
+        "tx_summary": {
+          "outgoing_count": 24,
+          "counterparty_counts": {
+            "Aave V3 Arbitrum Pool": 5,
+            "Consolidation wallet": 1,
+            "WrappedTokenGatewayV3 Arbitrum": 1,
+            "unknown": 17
+          },
+          "notable_outgoing": [
+            {
+              "tx_hash": "0x83872fb3f8db96d1a5a1af46d99783aeab1b68b4075dc22980610c076978cd0d",
+              "to": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
+              "to_label": "Aave V3 Arbitrum Pool",
+              "method_id": "0xac9650d8",
+              "method_label": "multicall",
+              "value_eth": 0.0,
+              "block_number": 453866293,
+              "timestamp": 1776536128
+            },
+            {
+              "tx_hash": "0xfa6be89ae1e1fc5958b9efad1f3baf20201d453651c43cb81202f77c27fb1cba",
+              "to": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
+              "to_label": "Aave V3 Arbitrum Pool",
+              "method_id": "0x8e19899e",
+              "method_label": "repay",
+              "value_eth": 0.0,
+              "block_number": 453867502,
+              "timestamp": 1776536436
+            },
+            {
+              "tx_hash": "0x59bd8ecc740af7f7d12140c8d6b72d36a37cac896d14994240bc0e8e2ddc810e",
+              "to": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
+              "to_label": "Aave V3 Arbitrum Pool",
+              "method_id": "0x617ba037",
+              "method_label": "0x617ba037",
+              "value_eth": 0.0,
+              "block_number": 453867595,
+              "timestamp": 1776536460
+            },
+            {
+              "tx_hash": "0x16b732e485c470e97e1e55cf0406bd1bee8b44ea8131aa2b1efd459e97c0ae34",
+              "to": "0x5283beced7adf6d003225c13896e536f2d4264ff",
+              "to_label": "WrappedTokenGatewayV3 Arbitrum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 453867897,
+              "timestamp": 1776536538
+            },
+            {
+              "tx_hash": "0x4f496d2e4d7cdf2c7ed80207490ec1b30e6805cb4efe0d0a2f3268e0c19644fa",
+              "to": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
+              "to_label": "Aave V3 Arbitrum Pool",
+              "method_id": "0xa415bcad",
+              "method_label": "withdraw",
+              "value_eth": 0.0,
+              "block_number": 453867975,
+              "timestamp": 1776536557
+            },
+            {
+              "tx_hash": "0xd69d130aa33443ae29077e2b29cbf40f38ced6cd4fc6bf8957d6e63022015d45",
+              "to": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
+              "to_label": "Aave V3 Arbitrum Pool",
+              "method_id": "0x8e19899e",
+              "method_label": "repay",
+              "value_eth": 0.0,
+              "block_number": 453868714,
+              "timestamp": 1776536750
+            },
+            {
+              "tx_hash": "0x8fce73204b2653a6af8c2d1dc85766bb18491ecdbbbadcdc2c1ed224286fa5eb",
+              "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+              "to_label": "Consolidation wallet",
+              "method_id": "0x",
+              "method_label": "0x",
+              "value_eth": 998.8969999999999,
+              "block_number": 453872592,
+              "timestamp": 1776537732
+            }
+          ],
+          "direct_cashout_signals": [],
+          "last_outgoing_tx": {
+            "tx_hash": "0x8fce73204b2653a6af8c2d1dc85766bb18491ecdbbbadcdc2c1ed224286fa5eb",
+            "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+            "to_label": "Consolidation wallet",
+            "method_id": "0x",
+            "method_label": "0x",
+            "value_eth": 998.8969999999999,
+            "block_number": 453872592,
+            "timestamp": 1776537732
+          }
+        },
+        "status": "open_aave_positions_on_both_chains"
+      }
+    },
+    {
+      "address": "0xbb6a6006eb71205e977eceb19fcad1c8d631c787",
+      "status": "arbitrum_aave_position_still_open",
+      "ethereum": {
+        "address": "0xbb6a6006eb71205e977eceb19fcad1c8d631c787",
+        "native_balance": 0.02066733069793004,
+        "nonce": 8,
+        "token_balances": {
+          "rsETH": 0.0,
+          "WETH": 0.0,
+          "wstETH": 0.0,
+          "aEthrsETH": 0.0,
+          "varDebtWETH": 0.0
+        },
+        "tx_summary": {
+          "outgoing_count": 8,
+          "counterparty_counts": {
+            "Consolidation wallet": 1,
+            "unknown": 7
+          },
+          "notable_outgoing": [
+            {
+              "tx_hash": "0x1f879cad6a610f4bef1bbbb993f79235388c5712d04aec6d9c876ce1d0814298",
+              "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+              "to_label": "Consolidation wallet",
+              "method_id": "0x",
+              "method_label": "0x",
+              "value_eth": 5580.289999587845,
+              "block_number": 24908431,
+              "timestamp": 1776535499
+            }
+          ],
+          "direct_cashout_signals": [],
+          "last_outgoing_tx": {
+            "tx_hash": "0x1f879cad6a610f4bef1bbbb993f79235388c5712d04aec6d9c876ce1d0814298",
+            "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+            "to_label": "Consolidation wallet",
+            "method_id": "0x",
+            "method_label": "0x",
+            "value_eth": 5580.289999587845,
+            "block_number": 24908431,
+            "timestamp": 1776535499
+          }
+        },
+        "status": "arbitrum_aave_position_still_open"
+      },
+      "arbitrum": {
+        "address": "0xbb6a6006eb71205e977eceb19fcad1c8d631c787",
+        "native_balance": 0.0200014790493887,
+        "nonce": 5,
+        "token_balances": {
+          "rsETH": 0.0,
+          "aArbrsETH": 770.0,
+          "varDebtArbWETH": 758.5006245846502
+        },
+        "tx_summary": {
+          "outgoing_count": 5,
+          "counterparty_counts": {
+            "Aave V3 Arbitrum Pool": 1,
+            "Consolidation wallet": 1,
+            "WrappedTokenGatewayV3 Arbitrum": 1,
+            "unknown": 2
+          },
+          "notable_outgoing": [
+            {
+              "tx_hash": "0x3f99c0a2d564b2b7da29fff1da821f202792e006bddb913c7e45ff14ea5c80cf",
+              "to": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
+              "to_label": "Aave V3 Arbitrum Pool",
+              "method_id": "0xac9650d8",
+              "method_label": "multicall",
+              "value_eth": 0.0,
+              "block_number": 453863404,
+              "timestamp": 1776535384
+            },
+            {
+              "tx_hash": "0x8d8f95306a8f96d77c36e6e3851952239fb706354841aa9d56b0b237214db314",
+              "to": "0x5283beced7adf6d003225c13896e536f2d4264ff",
+              "to_label": "WrappedTokenGatewayV3 Arbitrum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 453863571,
+              "timestamp": 1776535427
+            },
+            {
+              "tx_hash": "0xcf010d29976a935c41096c686165cfe1acce12b523a05a93ce63c1a491933ed0",
+              "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+              "to_label": "Consolidation wallet",
+              "method_id": "0x",
+              "method_label": "0x",
+              "value_eth": 758.4502360289499,
+              "block_number": 453863951,
+              "timestamp": 1776535525
+            }
+          ],
+          "direct_cashout_signals": [],
+          "last_outgoing_tx": {
+            "tx_hash": "0xcf010d29976a935c41096c686165cfe1acce12b523a05a93ce63c1a491933ed0",
+            "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+            "to_label": "Consolidation wallet",
+            "method_id": "0x",
+            "method_label": "0x",
+            "value_eth": 758.4502360289499,
+            "block_number": 453863951,
+            "timestamp": 1776535525
+          }
+        },
+        "status": "arbitrum_aave_position_still_open"
+      }
+    },
+    {
+      "address": "0xcbb24a6b4dafaaa1a759a2f413ea0eb6ae1455cc",
+      "status": "arbitrum_aave_position_still_open",
+      "ethereum": {
+        "address": "0xcbb24a6b4dafaaa1a759a2f413ea0eb6ae1455cc",
+        "native_balance": 0.000237156790039,
+        "nonce": 13,
+        "token_balances": {
+          "rsETH": 0.0,
+          "WETH": 0.0,
+          "wstETH": 0.0,
+          "aEthrsETH": 0.0,
+          "varDebtWETH": 0.0
+        },
+        "tx_summary": {
+          "outgoing_count": 13,
+          "counterparty_counts": {
+            "Consolidation wallet": 2,
+            "unknown": 11
+          },
+          "notable_outgoing": [
+            {
+              "tx_hash": "0x09b0345be434466a2a2062a79805b901f7953c69370be47767f58f3cb4e56ae3",
+              "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+              "to_label": "Consolidation wallet",
+              "method_id": "0x",
+              "method_label": "0x",
+              "value_eth": 554.4,
+              "block_number": 24908596,
+              "timestamp": 1776537491
+            },
+            {
+              "tx_hash": "0xb3b28edc5d13269470384155315017370c45f33109b3cd9b26423a3e3b3608a5",
+              "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+              "to_label": "Consolidation wallet",
+              "method_id": "0x",
+              "method_label": "0x",
+              "value_eth": 0.13869172628859763,
+              "block_number": 24908804,
+              "timestamp": 1776540011
+            }
+          ],
+          "direct_cashout_signals": [],
+          "last_outgoing_tx": {
+            "tx_hash": "0xb3b28edc5d13269470384155315017370c45f33109b3cd9b26423a3e3b3608a5",
+            "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+            "to_label": "Consolidation wallet",
+            "method_id": "0x",
+            "method_label": "0x",
+            "value_eth": 0.13869172628859763,
+            "block_number": 24908804,
+            "timestamp": 1776540011
+          }
+        },
+        "status": "arbitrum_aave_position_still_open"
+      },
+      "arbitrum": {
+        "address": "0xcbb24a6b4dafaaa1a759a2f413ea0eb6ae1455cc",
+        "native_balance": 1.4681048175e-06,
+        "nonce": 22,
+        "token_balances": {
+          "rsETH": 0.0,
+          "aArbrsETH": 9299.0,
+          "varDebtArbWETH": 4309.236975200287
+        },
+        "tx_summary": {
+          "outgoing_count": 22,
+          "counterparty_counts": {
+            "Aave V3 Arbitrum Pool": 2,
+            "Consolidation wallet": 3,
+            "WrappedTokenGatewayV3 Arbitrum": 12,
+            "unknown": 5
+          },
+          "notable_outgoing": [
+            {
+              "tx_hash": "0xc2d05f3517358248715fea6ff0a938b6d39248824b5b2d23ca9d8cda5c4b4420",
+              "to": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
+              "to_label": "Aave V3 Arbitrum Pool",
+              "method_id": "0xac9650d8",
+              "method_label": "multicall",
+              "value_eth": 0.0,
+              "block_number": 453865554,
+              "timestamp": 1776535938
+            },
+            {
+              "tx_hash": "0x06ec2444d6ffdaae563acb63c2987d7461dd3d9e38ffedea15b2f2bf21c52e43",
+              "to": "0x5283beced7adf6d003225c13896e536f2d4264ff",
+              "to_label": "WrappedTokenGatewayV3 Arbitrum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 453865801,
+              "timestamp": 1776536000
+            },
+            {
+              "tx_hash": "0x4f1b2de72dcc704f1c7b901f052f5f85a72778842aea73ef2127d51a735d9407",
+              "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+              "to_label": "Consolidation wallet",
+              "method_id": "0x",
+              "method_label": "0x",
+              "value_eth": 3258.0,
+              "block_number": 453866066,
+              "timestamp": 1776536069
+            },
+            {
+              "tx_hash": "0xbc538994c2494e9acb780f156ade56321f5656a56eabff8aa209b7177deeb406",
+              "to": "0x5283beced7adf6d003225c13896e536f2d4264ff",
+              "to_label": "WrappedTokenGatewayV3 Arbitrum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 453872821,
+              "timestamp": 1776537789
+            },
+            {
+              "tx_hash": "0x735b566a30287bf9a8223e94bd6e8543ae43c9d8a280cb9e0dfd696db16b5b17",
+              "to": "0x5283beced7adf6d003225c13896e536f2d4264ff",
+              "to_label": "WrappedTokenGatewayV3 Arbitrum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 453874092,
+              "timestamp": 1776538106
+            },
+            {
+              "tx_hash": "0x2cc4122d57584cc7ae6c6559c63a903d8063f94904201b8ba6f0f6d0892930f9",
+              "to": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
+              "to_label": "Aave V3 Arbitrum Pool",
+              "method_id": "0xa415bcad",
+              "method_label": "withdraw",
+              "value_eth": 0.0,
+              "block_number": 453874939,
+              "timestamp": 1776538315
+            },
+            {
+              "tx_hash": "0x66f4321dacb5c93f63c84301914b3fa6fb0e913dd08f1c36b84b34d4b5b4fa3d",
+              "to": "0x5283beced7adf6d003225c13896e536f2d4264ff",
+              "to_label": "WrappedTokenGatewayV3 Arbitrum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 453875338,
+              "timestamp": 1776538415
+            },
+            {
+              "tx_hash": "0xef5bc400b50c93092884e228e35b0f47f1b7444c80e6d4755edebb83a2ff3910",
+              "to": "0x5283beced7adf6d003225c13896e536f2d4264ff",
+              "to_label": "WrappedTokenGatewayV3 Arbitrum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 453875943,
+              "timestamp": 1776538567
+            },
+            {
+              "tx_hash": "0x80af5813f699d8cfabeaad77554c37d51ca20629be51d766828115a2d05a21d5",
+              "to": "0x5283beced7adf6d003225c13896e536f2d4264ff",
+              "to_label": "WrappedTokenGatewayV3 Arbitrum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 453876040,
+              "timestamp": 1776538591
+            },
+            {
+              "tx_hash": "0x987677c2fb9534c929fb5b69c834fe282ebce552f4fe9bfd6c07921eba18f755",
+              "to": "0x5283beced7adf6d003225c13896e536f2d4264ff",
+              "to_label": "WrappedTokenGatewayV3 Arbitrum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 453876147,
+              "timestamp": 1776538616
+            },
+            {
+              "tx_hash": "0x89912fcc7ea0eada8f149dba9b75e4aaa25021cb50c3d1ba30f154faf7b0cd7a",
+              "to": "0x5283beced7adf6d003225c13896e536f2d4264ff",
+              "to_label": "WrappedTokenGatewayV3 Arbitrum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 453876798,
+              "timestamp": 1776538779
+            },
+            {
+              "tx_hash": "0x8c4a9c5e1c0860acfb87587b910e11a453e240ef49bc3225bc089d4762b3b388",
+              "to": "0x5283beced7adf6d003225c13896e536f2d4264ff",
+              "to_label": "WrappedTokenGatewayV3 Arbitrum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 453877878,
+              "timestamp": 1776539048
+            },
+            {
+              "tx_hash": "0xfa1a8484118bda115093b256626cee565b18a66c63f1166dafaf7f3053fa7f7f",
+              "to": "0x5283beced7adf6d003225c13896e536f2d4264ff",
+              "to_label": "WrappedTokenGatewayV3 Arbitrum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 453878613,
+              "timestamp": 1776539233
+            },
+            {
+              "tx_hash": "0xa20b27bfe16c5c5257dcd960c73963aca5e88ba19ff3cfce37baef69e3ed6a7f",
+              "to": "0x5283beced7adf6d003225c13896e536f2d4264ff",
+              "to_label": "WrappedTokenGatewayV3 Arbitrum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 453878964,
+              "timestamp": 1776539320
+            },
+            {
+              "tx_hash": "0x3c9b85fefa382345864d3dcb0db06b2fa1c1015810e40b035e9f8304af892478",
+              "to": "0x5283beced7adf6d003225c13896e536f2d4264ff",
+              "to_label": "WrappedTokenGatewayV3 Arbitrum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 453880113,
+              "timestamp": 1776539607
+            },
+            {
+              "tx_hash": "0xb224ffd6fd3b930b3410fe6260089fd083769d15075e6c674196ffab13046906",
+              "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+              "to_label": "Consolidation wallet",
+              "method_id": "0x",
+              "method_label": "0x",
+              "value_eth": 1059.7,
+              "block_number": 453881464,
+              "timestamp": 1776539944
+            },
+            {
+              "tx_hash": "0x09376333c9a103519b8bc5e08c358761656f5210caaaeea6796accd5a761773e",
+              "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+              "to_label": "Consolidation wallet",
+              "method_id": "0x",
+              "method_label": "0x",
+              "value_eth": 0.09955436853077805,
+              "block_number": 453882004,
+              "timestamp": 1776540079
+            }
+          ],
+          "direct_cashout_signals": [],
+          "last_outgoing_tx": {
+            "tx_hash": "0x09376333c9a103519b8bc5e08c358761656f5210caaaeea6796accd5a761773e",
+            "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+            "to_label": "Consolidation wallet",
+            "method_id": "0x",
+            "method_label": "0x",
+            "value_eth": 0.09955436853077805,
+            "block_number": 453882004,
+            "timestamp": 1776540079
+          }
+        },
+        "status": "arbitrum_aave_position_still_open"
+      }
+    },
+    {
+      "address": "0xe9e2f48bb0018276391aec240abb46e8c3cad181",
+      "status": "arbitrum_aave_position_still_open",
+      "ethereum": {
+        "address": "0xe9e2f48bb0018276391aec240abb46e8c3cad181",
+        "native_balance": 0.057238371389574196,
+        "nonce": 3,
+        "token_balances": {
+          "rsETH": 0.0,
+          "WETH": 0.0,
+          "wstETH": 0.0,
+          "aEthrsETH": 0.0,
+          "varDebtWETH": 0.0
+        },
+        "tx_summary": {
+          "outgoing_count": 2,
+          "counterparty_counts": {
+            "unknown": 2
+          },
+          "notable_outgoing": [],
+          "direct_cashout_signals": [],
+          "last_outgoing_tx": null
+        },
+        "status": "arbitrum_aave_position_still_open"
+      },
+      "arbitrum": {
+        "address": "0xe9e2f48bb0018276391aec240abb46e8c3cad181",
+        "native_balance": 0.000257548199273366,
+        "nonce": 7,
+        "token_balances": {
+          "rsETH": 0.0,
+          "aArbrsETH": 4500.0,
+          "varDebtArbWETH": 4432.797516477531
+        },
+        "tx_summary": {
+          "outgoing_count": 7,
+          "counterparty_counts": {
+            "Aave V3 Arbitrum Pool": 1,
+            "Consolidation wallet": 2,
+            "WrappedTokenGatewayV3 Arbitrum": 1,
+            "unknown": 3
+          },
+          "notable_outgoing": [
+            {
+              "tx_hash": "0xd61a6c0a1da5e10692cbdc116b04234a4fe380fb4470732b3a09f32bf694f923",
+              "to": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
+              "to_label": "Aave V3 Arbitrum Pool",
+              "method_id": "0xac9650d8",
+              "method_label": "multicall",
+              "value_eth": 0.0,
+              "block_number": 453861582,
+              "timestamp": 1776534916
+            },
+            {
+              "tx_hash": "0xd70a72cfa344f754229ad14312c143d75bfeb052457a141ed0b541345a3a1450",
+              "to": "0x5283beced7adf6d003225c13896e536f2d4264ff",
+              "to_label": "WrappedTokenGatewayV3 Arbitrum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 453861764,
+              "timestamp": 1776534962
+            },
+            {
+              "tx_hash": "0xfc59df82a81604d9fad63678793f17d69a9681c50f5d8c8aaa64b6b3d2ac1312",
+              "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+              "to_label": "Consolidation wallet",
+              "method_id": "0x",
+              "method_label": "0x",
+              "value_eth": 4430.0,
+              "block_number": 453862294,
+              "timestamp": 1776535100
+            },
+            {
+              "tx_hash": "0xc7de89f847e00421dc3605aef3329508c981fc2df68c9894aa041e6d40ad4247",
+              "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+              "to_label": "Consolidation wallet",
+              "method_id": "0x",
+              "method_label": "0x",
+              "value_eth": 1.172,
+              "block_number": 453884474,
+              "timestamp": 1776540696
+            }
+          ],
+          "direct_cashout_signals": [],
+          "last_outgoing_tx": {
+            "tx_hash": "0xc7de89f847e00421dc3605aef3329508c981fc2df68c9894aa041e6d40ad4247",
+            "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+            "to_label": "Consolidation wallet",
+            "method_id": "0x",
+            "method_label": "0x",
+            "value_eth": 1.172,
+            "block_number": 453884474,
+            "timestamp": 1776540696
+          }
+        },
+        "status": "arbitrum_aave_position_still_open"
+      }
+    },
+    {
+      "address": "0xeba786c9517a4823a5cfd9c72e4e80bf8168129b",
+      "status": "arbitrum_aave_position_still_open",
+      "ethereum": {
+        "address": "0xeba786c9517a4823a5cfd9c72e4e80bf8168129b",
+        "native_balance": 0.010668475392589603,
+        "nonce": 17,
+        "token_balances": {
+          "rsETH": 6.25676946836e-07,
+          "WETH": 0.0,
+          "wstETH": 0.0,
+          "aEthrsETH": 0.0,
+          "varDebtWETH": 0.0
+        },
+        "tx_summary": {
+          "outgoing_count": 17,
+          "counterparty_counts": {
+            "Consolidation wallet": 1,
+            "unknown": 16
+          },
+          "notable_outgoing": [
+            {
+              "tx_hash": "0x868e114e1ce7020fdbbd81a055ab15ee80d435a015d74df8a4aad83865c00bcb",
+              "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+              "to_label": "Consolidation wallet",
+              "method_id": "0x",
+              "method_label": "0x",
+              "value_eth": 16731.23121547705,
+              "block_number": 24908454,
+              "timestamp": 1776535775
+            }
+          ],
+          "direct_cashout_signals": [],
+          "last_outgoing_tx": {
+            "tx_hash": "0x868e114e1ce7020fdbbd81a055ab15ee80d435a015d74df8a4aad83865c00bcb",
+            "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+            "to_label": "Consolidation wallet",
+            "method_id": "0x",
+            "method_label": "0x",
+            "value_eth": 16731.23121547705,
+            "block_number": 24908454,
+            "timestamp": 1776535775
+          }
+        },
+        "status": "arbitrum_aave_position_still_open"
+      },
+      "arbitrum": {
+        "address": "0xeba786c9517a4823a5cfd9c72e4e80bf8168129b",
+        "native_balance": 1.275928729e-06,
+        "nonce": 5,
+        "token_balances": {
+          "rsETH": 0.0,
+          "aArbrsETH": 12573.795184999999,
+          "varDebtArbWETH": 12386.013418508857
+        },
+        "tx_summary": {
+          "outgoing_count": 5,
+          "counterparty_counts": {
+            "Aave V3 Arbitrum Pool": 1,
+            "Consolidation wallet": 1,
+            "WrappedTokenGatewayV3 Arbitrum": 1,
+            "unknown": 2
+          },
+          "notable_outgoing": [
+            {
+              "tx_hash": "0xf8c67d365cf51b808b2b2472e20ccd116b8099831570d092b5c5992cb122d6a8",
+              "to": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
+              "to_label": "Aave V3 Arbitrum Pool",
+              "method_id": "0xac9650d8",
+              "method_label": "multicall",
+              "value_eth": 0.0,
+              "block_number": 453864121,
+              "timestamp": 1776535569
+            },
+            {
+              "tx_hash": "0xf592965583344623d0010e622151d12990c8b8dda0ea840954eead70118916ae",
+              "to": "0x5283beced7adf6d003225c13896e536f2d4264ff",
+              "to_label": "WrappedTokenGatewayV3 Arbitrum",
+              "method_id": "0xe74f7b85",
+              "method_label": "borrowETH",
+              "value_eth": 0.0,
+              "block_number": 453864315,
+              "timestamp": 1776535619
+            },
+            {
+              "tx_hash": "0x6c403e94854c0841f85db7c5d2a2ff56576aa50277dca5a3e27daad843e4d6ed",
+              "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+              "to_label": "Consolidation wallet",
+              "method_id": "0x",
+              "method_label": "0x",
+              "value_eth": 12381.958711311529,
+              "block_number": 453864759,
+              "timestamp": 1776535733
+            }
+          ],
+          "direct_cashout_signals": [],
+          "last_outgoing_tx": {
+            "tx_hash": "0x6c403e94854c0841f85db7c5d2a2ff56576aa50277dca5a3e27daad843e4d6ed",
+            "to": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+            "to_label": "Consolidation wallet",
+            "method_id": "0x",
+            "method_label": "0x",
+            "value_eth": 12381.958711311529,
+            "block_number": 453864759,
+            "timestamp": 1776535733
+          }
+        },
+        "status": "arbitrum_aave_position_still_open"
+      }
+    }
+  ],
+  "summary": {
+    "consolidation_wallets": {
+      "ethereum": {
+        "address": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
+        "native_balance": 75700.76839719435,
+        "nonce": 0,
+        "outgoing_count": 0,
+        "status": "still_parked"
+      },
+      "arbitrum": {
+        "address": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
+        "native_balance": 30765.66750170901,
+        "nonce": 0,
+        "outgoing_count": 0,
+        "status": "still_parked"
+      }
+    },
+    "totals": {
+      "parked_eth_mainnet": 75700.76839719435,
+      "parked_eth_arbitrum": 30765.66750170901,
+      "parked_eth_combined": 106466.43589890335,
+      "open_aave_collateral_mainnet_rseth": 53400.00000023904,
+      "open_aave_debt_mainnet_weth": 52854.97242161959,
+      "open_aave_collateral_arbitrum_rseth": 36167.224127918096,
+      "open_aave_debt_arbitrum_weth": 29795.76707720678
+    },
+    "direct_cashout_signal_count": 0,
+    "metabridge_outgoing_count": 1,
+    "conclusion": "No direct Tornado, Railgun, or labeled CEX deposits were found from the seven first-hop wallets or the two consolidation wallets. Most extracted ETH remains parked in the consolidation wallets, while a large share of rsETH remains posted as Aave collateral on Ethereum and Arbitrum."
+  }
+}

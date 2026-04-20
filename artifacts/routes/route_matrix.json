@@ -1,0 +1,71 @@
+[
+  {
+    "chain_src": "Ethereum",
+    "chain_dst": "Arbitrum",
+    "direction": "Ethereum->Arbitrum",
+    "local_oapp": "0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3",
+    "remote_peer": "0x4186bfc76e2e237523cbc30fd220fe055156b41f",
+    "endpoint": "0x1a44076050125825900e736c501f859c50fE728c",
+    "send_library": "0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
+    "receive_library": "0xc02Ab410f0734EFa3F14628780e6e695156024C2",
+    "required_dvn_count": 1,
+    "optional_dvn_count": 0,
+    "required_dvns": [
+      "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+    ],
+    "optional_dvns": [],
+    "confirmations": 42,
+    "executor_max_message_size": 99,
+    "executor": "0x173272739bd7aa6e4e214714048a9fe699453059",
+    "owner": "0xCbcdd778AA25476F203814214dD3E9b9c46829A1",
+    "delegate": "0xCbcdd778AA25476F203814214dD3E9b9c46829A1",
+    "last_config_change_block": 19166429,
+    "risk_class": "red"
+  },
+  {
+    "chain_src": "Ethereum",
+    "chain_dst": "Unichain",
+    "direction": "Ethereum->Unichain",
+    "local_oapp": "0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3",
+    "remote_peer": "0xc3eacf0612346366db554c991d7858716db09f58",
+    "endpoint": "0x1a44076050125825900e736c501f859c50fE728c",
+    "send_library": "0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
+    "receive_library": "0xc02Ab410f0734EFa3F14628780e6e695156024C2",
+    "required_dvn_count": 1,
+    "optional_dvn_count": 0,
+    "required_dvns": [
+      "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+    ],
+    "optional_dvns": [],
+    "confirmations": 42,
+    "executor_max_message_size": 99,
+    "executor": "0x173272739bd7aa6e4e214714048a9fe699453059",
+    "owner": "0xCbcdd778AA25476F203814214dD3E9b9c46829A1",
+    "delegate": "0xCbcdd778AA25476F203814214dD3E9b9c46829A1",
+    "last_config_change_block": 22179664,
+    "risk_class": "red"
+  },
+  {
+    "chain_src": "Unichain",
+    "chain_dst": "Ethereum",
+    "direction": "Unichain->Ethereum",
+    "local_oapp": "0xc3eACf0612346366Db554C991D7858716db09f58",
+    "remote_peer": "0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3",
+    "endpoint": "0x6F475642a6e85809B1c36Fa62763669b1b48DD5B",
+    "send_library": "0xC39161c743D0307EB9BCc9FEF03eeb9Dc4802de7",
+    "receive_library": "0xe1844c5D63a9543023008D332Bd3d2e6f1FE1043",
+    "required_dvn_count": 1,
+    "optional_dvn_count": 0,
+    "required_dvns": [
+      "0x282b3386571f7f794450d5789911a9804fa346b4"
+    ],
+    "optional_dvns": [],
+    "confirmations": 42,
+    "executor_max_message_size": 99,
+    "executor": "0x4208d6e27538189bb48e603d6123a94b8abe0a0b",
+    "owner": "0x9Fc47d6A2F5A1EFd8BaF475E1873c76D9b28dDFD",
+    "delegate": "0x9Fc47d6A2F5A1EFd8BaF475E1873c76D9b28dDFD",
+    "last_config_change_block": 12785382,
+    "risk_class": "red"
+  }
+]

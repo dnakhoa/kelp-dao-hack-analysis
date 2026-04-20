@@ -1,0 +1,197 @@
+{
+  "rows": [
+    {
+      "protocol": "Aave",
+      "market": "Aave V3 Ethereum",
+      "user_address": "0x1F4C1c2e610f089D6914c4448E6F21Cb0db3adeF",
+      "collateral_asset": "rsETH",
+      "collateral_amount": 53000.00000000087,
+      "debt_asset": "WETH",
+      "debt_amount": 52440.60491639897,
+      "health_factor": 1.0269691168999033,
+      "recoverable_collateral_value_usd": 124702329.9401416,
+      "projected_shortfall_usd": 0.0,
+      "scenario_name": "native_mainnet_full",
+      "snapshot_block": 24908370
+    },
+    {
+      "protocol": "Aave",
+      "market": "Aave V3 Ethereum",
+      "user_address": "0x1F4C1c2e610f089D6914c4448E6F21Cb0db3adeF",
+      "collateral_asset": "rsETH",
+      "collateral_amount": 53000.00000000087,
+      "debt_asset": "WETH",
+      "debt_amount": 52440.60491639897,
+      "health_factor": 1.0269691168999033,
+      "recoverable_collateral_value_usd": 124702329.9401416,
+      "projected_shortfall_usd": 0.0,
+      "scenario_name": "bridge_claim_full",
+      "snapshot_block": 24908370
+    },
+    {
+      "protocol": "Aave",
+      "market": "Aave V3 Ethereum",
+      "user_address": "0x1F4C1c2e610f089D6914c4448E6F21Cb0db3adeF",
+      "collateral_asset": "rsETH",
+      "collateral_amount": 53000.00000000087,
+      "debt_asset": "WETH",
+      "debt_amount": 52440.60491639897,
+      "health_factor": 1.0269691168999033,
+      "recoverable_collateral_value_usd": 62351164.9700708,
+      "projected_shortfall_usd": 61656706.693885334,
+      "scenario_name": "bridge_claim_50pct",
+      "snapshot_block": 24908370
+    },
+    {
+      "protocol": "Aave",
+      "market": "Aave V3 Ethereum",
+      "user_address": "0x1F4C1c2e610f089D6914c4448E6F21Cb0db3adeF",
+      "collateral_asset": "rsETH",
+      "collateral_amount": 53000.00000000087,
+      "debt_asset": "WETH",
+      "debt_amount": 52440.60491639897,
+      "health_factor": 1.0269691168999033,
+      "recoverable_collateral_value_usd": 0.0,
+      "projected_shortfall_usd": 124007871.66395614,
+      "scenario_name": "bridge_claim_zero",
+      "snapshot_block": 24908370
+    },
+    {
+      "protocol": "Aave",
+      "market": "Aave V3 Ethereum",
+      "user_address": "0x1F4C1c2e610f089D6914c4448E6F21Cb0db3adeF",
+      "collateral_asset": "rsETH",
+      "collateral_amount": 53000.00000000087,
+      "debt_asset": "WETH",
+      "debt_amount": 52440.60491639897,
+      "health_factor": 1.0269691168999033,
+      "recoverable_collateral_value_usd": 93526747.4551062,
+      "projected_shortfall_usd": 30481124.208849937,
+      "scenario_name": "partial_recap",
+      "snapshot_block": 24908370
+    },
+    {
+      "protocol": "Aave",
+      "market": "Aave V3 Ethereum",
+      "user_address": "0x8d11AeAC74267DD5C56D371bf4AE1AFA174C2d49",
+      "collateral_asset": "rsETH",
+      "collateral_amount": 400.00000000000153,
+      "debt_asset": "WETH",
+      "debt_amount": 393.91610407278,
+      "health_factor": 1.0318236124703954,
+      "recoverable_collateral_value_usd": 941149.659925585,
+      "projected_shortfall_usd": 0.0,
+      "scenario_name": "native_mainnet_full",
+      "snapshot_block": 24908370
+    },
+    {
+      "protocol": "Aave",
+      "market": "Aave V3 Ethereum",
+      "user_address": "0x8d11AeAC74267DD5C56D371bf4AE1AFA174C2d49",
+      "collateral_asset": "rsETH",
+      "collateral_amount": 400.00000000000153,
+      "debt_asset": "WETH",
+      "debt_amount": 393.91610407278,
+      "health_factor": 1.0318236124703954,
+      "recoverable_collateral_value_usd": 941149.659925585,
+      "projected_shortfall_usd": 0.0,
+      "scenario_name": "bridge_claim_full",
+      "snapshot_block": 24908370
+    },
+    {
+      "protocol": "Aave",
+      "market": "Aave V3 Ethereum",
+      "user_address": "0x8d11AeAC74267DD5C56D371bf4AE1AFA174C2d49",
+      "collateral_asset": "rsETH",
+      "collateral_amount": 400.00000000000153,
+      "debt_asset": "WETH",
+      "debt_amount": 393.91610407278,
+      "health_factor": 1.0318236124703954,
+      "recoverable_collateral_value_usd": 470574.8299627925,
+      "projected_shortfall_usd": 460930.39882123255,
+      "scenario_name": "bridge_claim_50pct",
+      "snapshot_block": 24908370
+    },
+    {
+      "protocol": "Aave",
+      "market": "Aave V3 Ethereum",
+      "user_address": "0x8d11AeAC74267DD5C56D371bf4AE1AFA174C2d49",
+      "collateral_asset": "rsETH",
+      "collateral_amount": 400.00000000000153,
+      "debt_asset": "WETH",
+      "debt_amount": 393.91610407278,
+      "health_factor": 1.0318236124703954,
+      "recoverable_collateral_value_usd": 0.0,
+      "projected_shortfall_usd": 931505.2287840251,
+      "scenario_name": "bridge_claim_zero",
+      "snapshot_block": 24908370
+    },
+    {
+      "protocol": "Aave",
+      "market": "Aave V3 Ethereum",
+      "user_address": "0x8d11AeAC74267DD5C56D371bf4AE1AFA174C2d49",
+      "collateral_asset": "rsETH",
+      "collateral_amount": 400.00000000000153,
+      "debt_asset": "WETH",
+      "debt_amount": 393.91610407278,
+      "health_factor": 1.0318236124703954,
+      "recoverable_collateral_value_usd": 705862.2449441887,
+      "projected_shortfall_usd": 225642.98383983632,
+      "scenario_name": "partial_recap",
+      "snapshot_block": 24908370
+    }
+  ],
+  "wallet_snapshots": [
+    {
+      "wallet": "0x1F4C1c2e610f089D6914c4448E6F21Cb0db3adeF",
+      "snapshot_block": 24908370,
+      "total_collateral_base_usd": 134055004.6856522,
+      "total_debt_base_usd": 124007871.66395614,
+      "current_liquidation_threshold_bps": 9500,
+      "health_factor_onchain": 1.0269691168999033,
+      "health_factor_recomputed": 1.0269691168999033
+    },
+    {
+      "wallet": "0x8d11AeAC74267DD5C56D371bf4AE1AFA174C2d49",
+      "snapshot_block": 24908370,
+      "total_collateral_base_usd": 1011735.88442,
+      "total_debt_base_usd": 931505.22878403,
+      "current_liquidation_threshold_bps": 9500,
+      "health_factor_onchain": 1.0318236124703954,
+      "health_factor_recomputed": 1.0318236124703954
+    }
+  ],
+  "scenario_totals": {
+    "native_mainnet_full": {
+      "projected_shortfall_usd": 0.0,
+      "recoverable_collateral_value_usd": 125643479.60006718
+    },
+    "bridge_claim_full": {
+      "projected_shortfall_usd": 0.0,
+      "recoverable_collateral_value_usd": 125643479.60006718
+    },
+    "bridge_claim_50pct": {
+      "projected_shortfall_usd": 62117637.09270657,
+      "recoverable_collateral_value_usd": 62821739.80003359
+    },
+    "bridge_claim_zero": {
+      "projected_shortfall_usd": 124939376.89274016,
+      "recoverable_collateral_value_usd": 0.0
+    },
+    "partial_recap": {
+      "projected_shortfall_usd": 30706767.192689773,
+      "recoverable_collateral_value_usd": 94232609.70005038
+    }
+  },
+  "validations": {
+    "health_factor_matches_formula": true,
+    "shortfall_non_negative": true,
+    "scenarios_present": true,
+    "liquidation_bonus_bps": 10750,
+    "oracle_prices_usd": {
+      "rsETH": 2529.33971105,
+      "WETH": 2364.73
+    },
+    "kelp_adapter_reference": "0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "root_attacker": "0x8b1b6c9a6db1304000412dd21ae6a70a82d60d3b",
+  "exploit_block": 24908285,
+  "scan_end_block": 24918285,
+  "dispersal_wallets": [
+    {
+      "address": "0x1f4c1c2e610f089d6914c4448e6f21cb0db3adef",
+      "token_transfers": [],
+      "eth_transfers": [],
+      "protocol_interactions": [],
+      "final_destinations": [],
+      "sub_wallets": [],
+      "received_rseth": 53000.0,
+      "received_block": 24908294,
+      "received_tx": "e381248517921e5a576fd915e6c7b93f7ab10f3d323ea89730b28fe91d84e70a"
+    },
+    {
+      "address": "0xeba786c9517a4823a5cfd9c72e4e80bf8168129b",
+      "token_transfers": [],
+      "eth_transfers": [],
+      "protocol_interactions": [],
+      "final_destinations": [],
+      "sub_wallets": [],
+      "received_rseth": 30000.0,
+      "received_block": 24908297,
+      "received_tx": "95fa2f737aa3f22c182dc86898ac63853ce3c6ddc802ced97a635eb8474d19ed"
+    },
+    {
+      "address": "0xcbb24a6b4dafaaa1a759a2f413ea0eb6ae1455cc",
+      "token_transfers": [],
+      "eth_transfers": [],
+      "protocol_interactions": [],
+      "final_destinations": [],
+      "sub_wallets": [],
+      "received_rseth": 10000.0,
+      "received_block": 24908304,
+      "received_tx": "2acb453e79dd29844ecbd268ea70ba61c6e309767660e326c035f5121a8156bd"
+    },
+    {
+      "address": "0xbb6a6006eb71205e977eceb19fcad1c8d631c787",
+      "token_transfers": [],
+      "eth_transfers": [],
+      "protocol_interactions": [],
+      "final_destinations": [],
+      "sub_wallets": [],
+      "received_rseth": 6000.0,
+      "received_block": 24908305,
+      "received_tx": "c86fbb4c275eaa36b9ae3d6202c31c6a7609c428691cd4c039737ce2811e8d26"
+    },
+    {
+      "address": "0x8d11aeac74267dd5c56d371bf4ae1afa174c2d49",
+      "token_transfers": [],
+      "eth_transfers": [],
+      "protocol_interactions": [],
+      "final_destinations": [],
+      "sub_wallets": [],
+      "received_rseth": 5000.0,
+      "received_block": 24908309,
+      "received_tx": "373dfc8aa9c4e4fd365a24bdf36cfb23f1770086d2568b85dcfd05467c890f23"
+    },
+    {
+      "address": "0x1b748b680373a1dd70a2319261328cab2a6f644c",
+      "token_transfers": [],
+      "eth_transfers": [],
+      "protocol_interactions": [],
+      "final_destinations": [],
+      "sub_wallets": [],
+      "received_rseth": 8000.0,
+      "received_block": 24908312,
+      "received_tx": "e8748b75e9156de25b5b5225bf0d274bf31af8a3e7bdc7a14e847b42b00ce3b3"
+    },
+    {
+      "address": "0xe9e2f48bb0018276391aec240abb46e8c3cad181",
+      "token_transfers": [],
+      "eth_transfers": [],
+      "protocol_interactions": [],
+      "final_destinations": [],
+      "sub_wallets": [],
+      "received_rseth": 4500.0,
+      "received_block": 24908316,
+      "received_tx": "684ccb28d1a9fd7db9c21f3bdf92691c124c17858edd45ad37e07bfd7c26cd2f"
+    }
+  ],
+  "summary": {
+    "total_rseth_dispersed": 116500.0,
+    "final_destinations": {},
+    "protocol_interactions": {}
+  }
+}

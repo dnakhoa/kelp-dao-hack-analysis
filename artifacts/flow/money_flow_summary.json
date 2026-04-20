@@ -1,0 +1,83 @@
+{
+  "attacker_address": "0x8b1b6c9a6db1304000412dd21ae6a70a82d60d3b",
+  "stolen_amount": "116,500 rsETH",
+  "exploit_block": 24908285,
+  "initial_distribution": {
+    "description": "Attacker immediately split funds to 7 EOA wallets",
+    "wallets": [
+      {
+        "address": "0x1f4c1c2e610f089d6914c4448e6f21cb0db3adef",
+        "amount": 53000
+      },
+      {
+        "address": "0xeba786c9517a4823a5cfd9c72e4e80bf8168129b",
+        "amount": 30000
+      },
+      {
+        "address": "0xcbb24a6b4dafaaa1a759a2f413ea0eb6ae1455cc",
+        "amount": 10000
+      },
+      {
+        "address": "0x1b748b680373a1dd70a2319261328cab2a6f644c",
+        "amount": 8000
+      },
+      {
+        "address": "0xbb6a6006eb71205e977eceb19fcad1c8d631c787",
+        "amount": 6000
+      },
+      {
+        "address": "0x8d11aeac74267dd5c56d371bf4ae1afa174c2d49",
+        "amount": 5000
+      },
+      {
+        "address": "0xe9e2f48bb0018276391aec240abb46e8c3cad181",
+        "amount": 4500
+      }
+    ]
+  },
+  "final_destinations": {
+    "aave_rseth_market": {
+      "contract": "0x2d62109243b87c4ba3ee7ba1d91b0dd0a074d7b1",
+      "name": "Aave Ethereum rsETH (aEthrsETH)",
+      "amount": 53400,
+      "purpose": "Deposited as collateral"
+    },
+    "layerzero_bridge_out": {
+      "contract": "0xacddac6c77318b615f7f6fb9bb67c6833e9c05f1",
+      "amount": 39743,
+      "purpose": "Bridging rsETH to other chains via LayerZero",
+      "evidence": "TX logs show LayerZero Endpoint and rsETH OFT Adapter interaction"
+    },
+    "compound_weth": {
+      "contract": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "name": "Compound WETH (cWETHv3)",
+      "amount": 26000,
+      "purpose": "Likely swapped rsETH for WETH and deposited"
+    },
+    "compound_wsteth": {
+      "contract": "0x3d0bb1ccab520a66e607822fc55bc921738fafe3",
+      "name": "Compound wstETH (cWstETHv3)",
+      "amount": 9000,
+      "purpose": "Likely swapped rsETH for wstETH and deposited"
+    },
+    "unknown_dex": {
+      "contract": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+      "amount": 5230,
+      "purpose": "DEX swap or liquidity"
+    },
+    "euler_vault": {
+      "contract": "0x1924d7fab80d0623f0836cbf5258a7fa734ee9d9",
+      "name": "Euler Vault ersETH-4",
+      "amount": 701,
+      "purpose": "Deposited in Euler lending"
+    }
+  },
+  "laundering_strategy": [
+    "1. Split stolen funds across 7 wallets to obscure trail",
+    "2. Deposit ~53,400 rsETH into Aave as collateral (likely borrowed against)",
+    "3. Bridge ~39,743 rsETH to other chains via LayerZero",
+    "4. Swap and deposit into Compound (~35,000 rsETH worth)",
+    "5. Smaller amounts to Euler and DEXes"
+  ],
+  "current_status": "All 116,500 rsETH have been moved from initial wallets"
+}

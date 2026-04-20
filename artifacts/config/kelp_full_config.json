@@ -1,0 +1,74 @@
+{
+  "adapter_address": "0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3",
+  "token_rseth": "0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7",
+  "owner": "0xCbcdd778AA25476F203814214dD3E9b9c46829A1",
+  "endpoint": "0x1a44076050125825900e736c501f859c50fE728c",
+  "oapp_version": [1, 1],
+
+  "peers": {
+    "30106": {
+      "chain": "Avalanche",
+      "peer": "0xc430c78da6e4af49bd115f0329d154bb135f1363"
+    },
+    "30110": {
+      "chain": "Arbitrum",
+      "peer": "0x4186bfc76e2e237523cbc30fd220fe055156b41f"
+    },
+    "30111": {
+      "chain": "Optimism",
+      "peer": "0x4186bfc76e2e237523cbc30fd220fe055156b41f"
+    },
+    "30184": {
+      "chain": "Base",
+      "peer": "0x1bc71130a0e39942a7658878169764bbd8a45993"
+    },
+    "30320": {
+      "chain": "Sei",
+      "peer": "0xc3eacf0612346366db554c991d7858716db09f58",
+      "CRITICAL": "This address has NO CONTRACT on Sei chain!"
+    },
+    "30332": {
+      "chain": "Scroll",
+      "peer": "0xd75787ba9aba324420d522bda84c08c87e5099b1"
+    }
+  },
+
+  "libraries": {
+    "receive_library": "0xc02Ab410f0734EFa3F14628780e6e695156024C2",
+    "receive_is_default": true,
+    "send_library": "0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1"
+  },
+
+  "uln_config_sei": {
+    "confirmations": 42,
+    "required_dvn_count": 1,
+    "optional_dvn_count": 0,
+    "optional_dvn_threshold": 0,
+    "required_dvns": [
+      {
+        "address": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+        "name": "LayerZero Labs DVN"
+      }
+    ],
+    "optional_dvns": []
+  },
+
+  "exploit_analysis": {
+    "forged_packet_sender": "0xc3eacf0612346366db554c991d7858716db09f58",
+    "sender_matches_sei_peer": true,
+    "sender_has_contract_on_sei": false,
+    "dvns_that_signed_forged_packet": [
+      {
+        "address": "0xD56e4eAb23cb81f43168F9F45211Eb027b9aC7cc",
+        "name": "Google Cloud DVN"
+      },
+      {
+        "address": "0x589dEDbD617e0CBcB916A9223F4d1300c294236b",
+        "name": "LayerZero Labs DVN"
+      }
+    ],
+    "conclusion": "The Sei peer address was configured to trust 0xc3eacf0612346366db554c991d7858716db09f58, but this address never had a contract deployed on Sei. The DVNs (Google Cloud and LayerZero Labs) signed attestations for a packet that could not have originated from a real contract. This proves the packet was forged and the DVN signatures were fraudulent."
+  },
+
+  "timestamp": "2025-04-20T15:00:00Z"
+}

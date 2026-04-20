@@ -1,0 +1,15 @@
+{
+  "cluster_rules": [
+    "A first-hop wallet joins the attacker cluster only if it received a non-zero rsETH transfer directly from the exploit root address.",
+    "The consolidation wallet joins the cluster only because it received native ETH directly from first-hop wallets.",
+    "Bridge-out edges are recorded only when a destination-chain PacketSent log exists on Ethereum and the token transfer out of the first-hop wallet is observed in the same receipt."
+  ],
+  "totals": {
+    "first_hop_rseth_dec": 116500.0,
+    "bridged_rseth_dec": 39742.79518562568,
+    "bridged_packet_rseth_dec": 39742.795185,
+    "bridged_arrival_confirmed_rseth_dec": 39742.795185,
+    "aave_collateral_rseth_dec": 53399.99999999999,
+    "consolidated_eth_dec": 75700.74742353575
+  }
+}

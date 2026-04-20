@@ -1,0 +1,301 @@
+{
+  "generated_at_utc": "2026-04-20 16:27:02 UTC",
+  "ethereum_lzmulticall_bridge": {
+    "tx_hash": "0xb4572affd2f6c85bb5ca2839dfb6e0832568ac2750ebb312d461fd40537d8a00",
+    "block_number": 24908324,
+    "timestamp_utc": "2026-04-18 17:43:35 UTC",
+    "from": "0xE9E2F48Bb0018276391AEc240AbB46e8C3caD181",
+    "to": "0xAcdDAC6C77318B615f7F6fB9bb67c6833e9c05f1",
+    "function": "execute",
+    "quote_id": "0x00000000000000000000000000000000019da1b0188c7676a20d6edf253fa689",
+    "calls": [
+      {
+        "index": 1,
+        "target": "0x72fAEbF58A62e33C044c37D8D973a961633ea294",
+        "contract_name": "TransferDelegate",
+        "value_wei": "0",
+        "value_eth": 0.0,
+        "function": "delegateTransferFrom",
+        "decoded": {
+          "token": "0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7",
+          "from": "0xE9E2F48Bb0018276391AEc240AbB46e8C3caD181",
+          "to": "0xAcdDAC6C77318B615f7F6fB9bb67c6833e9c05f1",
+          "amount_raw": "4500000000000000000000",
+          "amount_dec": 4500.0
+        }
+      },
+      {
+        "index": 2,
+        "target": "0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7",
+        "contract_name": "TransparentUpgradeableProxy",
+        "value_wei": "0",
+        "value_eth": 0.0,
+        "function": "approve",
+        "decoded": {
+          "spender": "0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3",
+          "amount": "4500000000000000000000"
+        }
+      },
+      {
+        "index": 3,
+        "target": "0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3",
+        "contract_name": "RSETH_OFTAdapter",
+        "value_wei": "38773260437870",
+        "value_eth": 3.877326043787e-05,
+        "function": "send",
+        "decoded": {
+          "dst_eid": 30110,
+          "dst_chain": "Arbitrum",
+          "recipient": "0xE9E2F48Bb0018276391AEc240AbB46e8C3caD181",
+          "amount_raw": "4500000000000000000000",
+          "amount_dec": 4500.0,
+          "min_amount_raw": "4477500000000000000000",
+          "min_amount_dec": 4477.5,
+          "extra_options": "0x0003",
+          "native_fee_wei": "38773260437870",
+          "native_fee_eth": 3.877326043787e-05,
+          "refund_address": "0xAcdDAC6C77318B615f7F6fB9bb67c6833e9c05f1"
+        }
+      },
+      {
+        "index": 4,
+        "target": "0xAcdDAC6C77318B615f7F6fB9bb67c6833e9c05f1",
+        "contract_name": "LZMultiCall",
+        "value_wei": "0",
+        "value_eth": 0.0,
+        "function": "sweep",
+        "decoded": {
+          "tokens": [
+            "0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7",
+            "0x0000000000000000000000000000000000000000"
+          ],
+          "recipient": "0xE9E2F48Bb0018276391AEc240AbB46e8C3caD181"
+        }
+      }
+    ],
+    "send_summary": {
+      "dst_eid": 30110,
+      "dst_chain": "Arbitrum",
+      "recipient": "0xE9E2F48Bb0018276391AEc240AbB46e8C3caD181",
+      "amount_raw": "4500000000000000000000",
+      "amount_dec": 4500.0,
+      "min_amount_raw": "4477500000000000000000",
+      "min_amount_dec": 4477.5,
+      "extra_options": "0x0003",
+      "native_fee_wei": "38773260437870",
+      "native_fee_eth": 3.877326043787e-05,
+      "refund_address": "0xAcdDAC6C77318B615f7F6fB9bb67c6833e9c05f1"
+    },
+    "internal_calls": [
+      {
+        "from": "0x1a44076050125825900e736c501f859c50fE728c",
+        "to": "0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
+        "value_wei": "38773260437870",
+        "value_eth": 3.877326043787e-05,
+        "input_selector": "0x",
+        "call_type": "call"
+      },
+      {
+        "from": "0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3",
+        "to": "0x1a44076050125825900e736c501f859c50fE728c",
+        "value_wei": "38773260437870",
+        "value_eth": 3.877326043787e-05,
+        "input_selector": "0x2637a450",
+        "call_type": "call"
+      },
+      {
+        "from": "0xAcdDAC6C77318B615f7F6fB9bb67c6833e9c05f1",
+        "to": "0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3",
+        "value_wei": "38773260437870",
+        "value_eth": 3.877326043787e-05,
+        "input_selector": "0xc7c7f5b3",
+        "call_type": "call"
+      }
+    ],
+    "gas_used": 325245
+  },
+  "arbitrum_metabridge_exit": {
+    "tx_hash": "0x8b98715f8787259d921014db8b1017c6b3eadaf1973bdd7c3e12c48976a2b7d5",
+    "block_number": 453869238,
+    "timestamp_utc": "2026-04-18 18:28:06 UTC",
+    "from": "0x1B748B680373a1dd70A2319261328cAb2a6F644c",
+    "to": "0x23981fC34e69eeDFE2BD9a0a9fCb0719Fe09DbFC",
+    "function": "bridge",
+    "top_level": {
+      "adapter_id": "mayanFeeDynamic",
+      "src_token": "ETH",
+      "amount_wei": "500000000000000000",
+      "amount_eth": 0.5,
+      "spender": "0x7a70cb77A12FA2dc3FA1BC1dCBCA4C79Db71a289",
+      "adapter": "0x7Ac070f096C6e20931c3Dc54F927446be232618B"
+    },
+    "internal_value_split": {
+      "fee_recipient": "0x56Ca675c3633cC16Bd6849e2b431D4e8De5E23BF",
+      "fee_eth": 0.004375,
+      "forwarded_eth": 0.495625
+    },
+    "swap_breakdown": [
+      {
+        "pool": "UniswapV3Pool",
+        "pool_address": "0x6f38e884725a116C9C7fBF208e79FE8828a2595F",
+        "sender": "0xfeEA2A79D7d3d36753C8917AF744D71f13C9b02a",
+        "recipient": "0xfeEA2A79D7d3d36753C8917AF744D71f13C9b02a",
+        "weth_in": 0.02478125,
+        "usdc_out": 58.430898
+      },
+      {
+        "pool": "PancakeV3Pool",
+        "pool_address": "0x7fCDC35463E3770c2fB992716Cd070B63540b947",
+        "sender": "0xfeEA2A79D7d3d36753C8917AF744D71f13C9b02a",
+        "recipient": "0xfeEA2A79D7d3d36753C8917AF744D71f13C9b02a",
+        "weth_in": 0.30972101875,
+        "usdc_out": 730.113473
+      },
+      {
+        "pool": "AlgebraPool",
+        "pool_address": "0xB1026b8e7276e7AC75410F1fcbbe21796e8f7526",
+        "sender": "0xfeEA2A79D7d3d36753C8917AF744D71f13C9b02a",
+        "recipient": "0xfeEA2A79D7d3d36753C8917AF744D71f13C9b02a",
+        "weth_in": 0.16112273125,
+        "usdc_out": 379.818573
+      }
+    ],
+    "forwarder_event": {
+      "amount_in_eth": 0.495625,
+      "swap_protocol": "0x0000000000001fF3684f28c67538d4D072C22734",
+      "middle_token": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "middle_token_symbol": "USDC",
+      "middle_amount_raw": "1168362944",
+      "middle_amount_dec": 1168.362944,
+      "mayan_protocol": "0xC1062b7C5Dc8E4b1Df9F200fe360cDc0eD6e7741",
+      "mayan_data_selector": "0x2337e236",
+      "mayan_data_preview": "0x2337e23600000000...0000000000000000"
+    },
+    "deposit_for_burn": {
+      "amount_raw": "1168362944",
+      "amount_dec": 1168.362944,
+      "destination_domain": 1,
+      "destination_domain_name": "Ethereum",
+      "mint_recipient": "0xC1062b7C5Dc8E4b1Df9F200fe360cDc0eD6e7741",
+      "destination_caller": "0xC1062b7C5Dc8E4b1Df9F200fe360cDc0eD6e7741",
+      "max_fee_raw": "167124",
+      "max_fee_dec": 0.167124,
+      "hook_data": "0x030000000000000000000000001b748b680373a1dd70a2319261328cab2a6f644c000000000000000000000000000000000000000000000000000000000000000000000002d6e150050000000000000000000000000000028400000000000000fe0000000069e3e3a90000000000000000000000001f3c3f0243d06a0353abcb066be9140747aeb8c900",
+      "hook_data_contains_first_hop_wallet": true
+    },
+    "message_sent": {
+      "message_hash": "56765b7904be80d41a1256570703fd87996d9bb1abcc0dc40350b696cfb15ca0",
+      "message_len_bytes": 514,
+      "message_preview": "0x0000000100000003000000...6be9140747aeb8c900"
+    },
+    "destination_side_check": {
+      "mainnet_fast_mctp_address": "0xC1062b7C5Dc8E4b1Df9F200fe360cDc0eD6e7741",
+      "exact_usdc_match_found": false,
+      "searched_amount_raw": "1168362944",
+      "searched_amount_dec": 1168.362944,
+      "mainnet_first_hop_wallet_activity": [
+        {
+          "timestamp_utc": "2026-04-18 17:41:11 UTC",
+          "tx_hash": "0xe8748b75e9156de25b5b5225bf0d274bf31af8a3e7bdc7a14e847b42b00ce3b3",
+          "from": "0x8B1b6c9A6DB1304000412dd21Ae6A70a82d60D3b",
+          "to": "0x1B748B680373a1dd70A2319261328cAb2a6F644c",
+          "token_symbol": "RSETH",
+          "amount_raw": "8000000000000000000000"
+        },
+        {
+          "timestamp_utc": "2026-04-18 17:42:23 UTC",
+          "tx_hash": "0xdde8945d6f5812ce2d68197e24fc1abcce84b6a37f3e65f4e8adc54d20d5b71f",
+          "from": "0x1B748B680373a1dd70A2319261328cAb2a6F644c",
+          "to": "0xAcdDAC6C77318B615f7F6fB9bb67c6833e9c05f1",
+          "token_symbol": "RSETH",
+          "amount_raw": "8000000000000000000000"
+        }
+      ],
+      "mainnet_consolidation_wallet_activity": [
+        {
+          "timestamp_utc": "2026-04-18 17:55:11 UTC",
+          "tx_hash": "0xbcbac594a4d644d43fa6725916d39a2f50b4c14e3ddc605f07e7432212620811",
+          "from": "0x1F4C1c2e610f089D6914c4448E6F21Cb0db3adeF",
+          "to": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
+          "token_symbol": "ETH",
+          "amount_raw": "52440676111351964954319"
+        }
+      ],
+      "assessment": "No exact mainnet FastMCTP token transfer with the same 1,168.362944 USDC amount was identified, and no direct receipt from this path was found in the first-hop wallet or the main consolidation wallet."
+    },
+    "internal_calls": [
+      {
+        "from": "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
+        "to": "0x8b194bEae1d3e0788A1a35173978001ACDFba668",
+        "value_wei": "495625000000000000",
+        "value_eth": 0.495625,
+        "input_selector": "0xd0e30db0",
+        "call_type": "delegatecall"
+      },
+      {
+        "from": "0xfeEA2A79D7d3d36753C8917AF744D71f13C9b02a",
+        "to": "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
+        "value_wei": "495625000000000000",
+        "value_eth": 0.495625,
+        "input_selector": "0xd0e30db0",
+        "call_type": "call"
+      },
+      {
+        "from": "0x0000000000001fF3684f28c67538d4D072C22734",
+        "to": "0xfeEA2A79D7d3d36753C8917AF744D71f13C9b02a",
+        "value_wei": "495625000000000000",
+        "value_eth": 0.495625,
+        "input_selector": "0x1fff991f",
+        "call_type": "call"
+      },
+      {
+        "from": "0x337685fdaB40D39bd02028545a4FfA7D287cC3E2",
+        "to": "0x0000000000001fF3684f28c67538d4D072C22734",
+        "value_wei": "495625000000000000",
+        "value_eth": 0.495625,
+        "input_selector": "0x2213bc0b",
+        "call_type": "call"
+      },
+      {
+        "from": "0x7a70cb77A12FA2dc3FA1BC1dCBCA4C79Db71a289",
+        "to": "0x337685fdaB40D39bd02028545a4FfA7D287cC3E2",
+        "value_wei": "495625000000000000",
+        "value_eth": 0.495625,
+        "input_selector": "0xfa74fd43",
+        "call_type": "call"
+      },
+      {
+        "from": "0x56Ca675c3633cC16Bd6849e2b431D4e8De5E23BF",
+        "to": "0x3E5c63644E683549055b9Be8653de26E0B4CD36E",
+        "value_wei": "4375000000000000",
+        "value_eth": 0.004375,
+        "input_selector": "0x",
+        "call_type": "delegatecall"
+      },
+      {
+        "from": "0x7a70cb77A12FA2dc3FA1BC1dCBCA4C79Db71a289",
+        "to": "0x56Ca675c3633cC16Bd6849e2b431D4e8De5E23BF",
+        "value_wei": "4375000000000000",
+        "value_eth": 0.004375,
+        "input_selector": "0x",
+        "call_type": "call"
+      },
+      {
+        "from": "0x7a70cb77A12FA2dc3FA1BC1dCBCA4C79Db71a289",
+        "to": "0x7Ac070f096C6e20931c3Dc54F927446be232618B",
+        "value_wei": "500000000000000000",
+        "value_eth": 0.5,
+        "input_selector": "0xab138240",
+        "call_type": "delegatecall"
+      },
+      {
+        "from": "0x23981fC34e69eeDFE2BD9a0a9fCb0719Fe09DbFC",
+        "to": "0x7a70cb77A12FA2dc3FA1BC1dCBCA4C79Db71a289",
+        "value_wei": "500000000000000000",
+        "value_eth": 0.5,
+        "input_selector": "0x4cfee326",
+        "call_type": "call"
+      }
+    ]
+  }
+}

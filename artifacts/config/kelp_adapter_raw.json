@@ -1,0 +1,12 @@
+{
+  "adapter": "0x09C46AD4Bac4e64310cBBCe673c7Cbe824d39156",
+  "queries": {
+    "owner()": null,
+    "token()": null,
+    "endpoint()": null,
+    "oApp()": null,
+    "delegate()": null,
+    "oAppVersion()": null
+  },
+  "peers": {}
+}

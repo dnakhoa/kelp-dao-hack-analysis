@@ -1,0 +1,10 @@
+{
+  "adapter_address": "0x09C46AD4Bac4e64310cBBCe673c7Cbe824d39156",
+  "endpoint_address": "0x1a44076050125825900e736c501f859c50fE728c",
+  "peers": {},
+  "receive_libraries": {},
+  "send_libraries": {
+    "30320": "0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1"
+  },
+  "uln_configs": {}
+}
