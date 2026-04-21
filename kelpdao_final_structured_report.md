@@ -1,58 +1,107 @@
 # KelpDAO rsETH / LayerZero / Aave Incident
 
-## Part I — the story in plain English
+## Part I — the simple story
 
-### Key points
+### What to know
 
-- This was **not an Aave smart-contract hack**. The first confirmed break happened on Ethereum, where a LayerZero message-handling call released **116,500 rsETH** from KelpDAO’s Ethereum lockbox and drained it from about **116,724 rsETH** to about **224 rsETH** in one shot.
-- The attacker then used **Aave as the cash-out venue**. Our flow reconstruction shows **53,400 rsETH** posted as collateral, about **52,834 WETH** borrowed out, nearly **39,743 rsETH** bridged onward, and more than **75,700 ETH** later gathered into one shared wallet.
-- One of our biggest findings is that a Unichain transaction with the **same GUID and nonce** does exist, but it appears roughly **12 and a half hours later**, carries just **0.001 rsETH**, and points to a **different recipient**. That does not economically explain the Ethereum unlock.
-- KelpDAO’s affected route was weak by design: a **one-verifier route** with **1 required DVN, no optional backups, and 42 confirmations**. LayerZero’s own docs say a single-DVN route should **not** be treated as production-ready.
-- But LayerZero cannot reduce this to “Kelp misconfigured the route.” Its own incident note says the attack targeted the **downstream RPC infrastructure used by the LayerZero Labs DVN** — in plain English, part of the node infrastructure feeding the verifier path.
-- The first losses showed up where the bad collateral was turned into usable value: **Aave lenders** and anyone depending on **bridged rsETH claims**, not necessarily native mainnet rsETH holders.
-- In our scenario model, Aave’s hole ranges from **zero** if bridge claims are made whole to about **$125 million** if recovery goes to zero. Even a **50% recovery** still implies a hit of roughly **$62 million**.
-- The bigger market lesson is not just “don’t run 1/1.” A route that says **2/2** or **3/3** on-chain can still be fragile if the verifiers share the same hidden infrastructure underneath.
+- This was **not an Aave code hack**. The break happened upstream, when Kelp’s Ethereum bridge vault released about **116,500 rsETH** it should not have released.
+- The attacker did **not** appear to dump everything at once. The **seven wallets** we first found were only the first relay stop. After that, the funds moved through Aave, across chains, and into larger parking wallets.
+- The money still looks **largely staged, not fully cashed out**. We traced about **106,466 ETH** sitting in two consolidation wallets, while about **89,567 rsETH** is still posted as collateral against about **82,651 WETH** of debt.
+- Aave’s own public scenario report now shows the final bill could land in **two very different ways**: about **$124 million** of bad debt if the hole is spread across all rsETH holders, or about **$230 million** if the loss is pushed mostly onto bridged L2 rsETH.
+- Kelp clearly chose a dangerously weak **one-verifier** route. But LayerZero’s own incident note also says the attack hit **RPC infrastructure used by the LayerZero Labs verifier**. So this was not only “customer picked bad settings.”
+- Kelp has acknowledged the exploit and posted extra context. What it still has **not** publicly given the market is the answer that matters most: **who takes the loss, who gets made whole, and on what timeline**.
+- Our read is that this story is **not over**. The funds are still moving in stages, the debt positions are still open, and the market still has not fully repriced route-level bridge risk.
 
-A roughly **$300 million** DeFi exploit did not start inside Aave. It started when KelpDAO’s Ethereum rsETH lockbox opened.
+The cleanest way to understand this exploit is that the burglar did **not** break into Aave first. He broke into Kelp’s bridge vault first, and then walked into Aave carrying collateral that looked good enough to borrow real money against.
 
-At **17:35 UTC on April 18**, a LayerZero message-handling call on Ethereum released **116,500 rsETH** from Kelp’s Ethereum adapter to the attacker. In the same transaction, the adapter’s balance fell from about **116,724 rsETH** to about **224 rsETH**. That is the clearest fact in the case. Whatever went wrong, it went wrong **before Aave ever entered the story**, and it ended with real tokens leaving Kelp’s Ethereum escrow.
+Kelp used an Ethereum vault to hold real rsETH behind its cross-chain copies. On April 18, that vault released about **116,500 rsETH** to the attacker. That is the first hard fact in the case. Aave was where the attacker later turned that bad collateral into liquid ETH. In other words, **Aave was the cash machine, not the broken door**.
 
-That is why calling this an “Aave hack” gets the sequence backwards. Aave was not the vault that was cracked. It was the place where the attacker turned broken collateral into borrowed, liquid value.
+One of the clearest signs that something is still deeply wrong is the source-chain paperwork. The transaction that should neatly explain the giant unlock on Ethereum does exist, but it shows up **more than 12 hours later**, moves only **0.001 rsETH**, and points to a **different address**. In plain English: **the receipt does not match the withdrawal**.
 
-### Where the money went
+The money trail also looks different now than it did in the first few hours. At first, it looked like the attacker split the funds across **seven wallets** and rushed into Aave. That part is still true, but it was only the opening move. The better picture now is: split the haul, borrow against part of it, move part across chains, and park most of the liquid ETH in a couple of larger wallets while the market scrambles.
 
-The stolen rsETH was quickly split across **seven wallets**. Two of them put **53,400 rsETH** into Aave V3 and borrowed about **52,834 WETH**. Other branches moved nearly **39,743 rsETH** out through bridge transactions. By the end of the first phase, more than **75,700 ETH** had been gathered into one shared wallet.
+A simple real-world analogy helps here. Imagine someone steals inventory from a warehouse. He does not dump the whole truckload on the same street corner right away. First he splits it across several vans. Then he takes part of it to a pawn shop to borrow cash. Then he moves part of the rest into another city. Then he parks the cash in garages and waits. That is much closer to what the chain shows now.
 
-That is the first money trail in simple terms: steal rsETH, spread it out, use part of it as collateral, borrow liquid assets, bridge another part onward, then consolidate the proceeds.
+That is also why the seven-wallet discovery matters, but only as the **starting point**. From there, the attacker posted about **53,400 rsETH** on Aave Ethereum, borrowed about **52,834 WETH**, bridged nearly **39,743 rsETH** onward, and later parked about **106,466 ETH** across Ethereum and Arbitrum consolidation wallets. We did **not** find a clean large exit into Binance, Coinbase, Kraken, Tornado Cash, or Railgun from the main cluster in this pass. We did find one tiny **0.5 ETH** bridge leg through Mayan and Circle, but that looks much more like a **test exit** than the main getaway.
 
-### The finding that changes the story
+So what does that mean in normal words? It means the attacker does **not** yet look like someone who has fully sold everything and disappeared. He looks more like someone who is still **staging the loot**: borrowing first, parking cash, testing routes, and waiting for the cleanest way out.
 
-One of the most important things our own analysis found is that the source-side story is not as tidy as the early public version made it sound.
+### Who is really holding the bill
 
-A Unichain transaction with the same GUID and nonce as the exploit does exist. But it shows up roughly **12 and a half hours later**, sends only **0.001 rsETH**, and names a different recipient. In other words, it shares some identity markers with the exploit packet, but not the economics. That means the Ethereum-side unlock is proven, while the clean source-side explanation is still not.
+This is where Aave’s new public report helps a lot, because it finally turns the vague phrase “someone will eat the loss” into actual scenario math.
 
-### The weak route — and why LayerZero cannot just shrug
+Think of rsETH like claim tickets at a coat check. If the venue is missing coats, there are two broad ways to handle it.
 
-Kelp’s affected route resolves to a **one-verifier setup**: **1 required DVN, no optional backups, and 42 confirmations**. LayerZero’s own docs say a single-DVN route should not be treated as production-ready. So yes, Kelp ran a weak setup.
+In the first version, **everyone shares the shortage**. Aave models that as a roughly **15%** haircut spread across all rsETH. Under that version, Aave’s bad debt comes out to about **$124 million**. The biggest dollar hit lands on **Ethereum Core**, while **Mantle** looks worst as a percentage of its local reserve.
 
-But LayerZero cannot stop the story there. Its own incident note says the attack targeted the **downstream RPC infrastructure used by the LayerZero Labs DVN** — essentially the node infrastructure feeding data into the verifier path. That means this was not just a customer making a bad settings choice in isolation. Part of the trust path offered to the market also came under attack and failed in practice.
+In the second version, **only the people who used the broken side counter take the hit**. Aave models that by treating bridged L2 rsETH as backed by only about **26.5 cents on the dollar**. Under that version, Aave’s bad debt jumps to about **$230 million**. That is a far uglier outcome for **Mantle, Arbitrum, Base, and Ink**, while Ethereum Core is largely spared.
 
-This is why the simplest analogy is still the right one. **Aave was the mansion. Kelp was the reckless manager who was allowed to rent it out. LayerZero’s verification path was the lock on the gate.** Kelp clearly chose a lock that was too thin. But the lock company is now saying the manager should have bought four or five locks, while also admitting that the attack hit the lock company’s own backend. That is not a full defense. It is an argument over how shared responsibility should be split.
+That split matters because it tells readers where the real fight is now. The on-chain theft already happened. The next battle is over **loss allocation**.
 
-### Who is really taking the loss
+Our reading is that **Aave itself looks wounded, not dead**. Aave’s report says the DAO treasury held about **$181 million** as of April 20 and that service providers were already lining up outside support. That does not erase the damage, and it does not make users whole by itself. But it does lower the odds that Aave is the next domino.
 
-The first visible loss sits where the bad collateral was monetized. Aave has said the incident did **not** come from a bug in Aave itself, and it froze the affected rsETH markets before later freezing WETH on several deployments as a precaution. Aave has also said rsETH on Ethereum mainnet remains fully backed.
+The people who look most exposed are:
+- **Aave lenders** in the affected markets,
+- **bridged rsETH holders** if the L2 claim side is forced to absorb most of the hole,
+- and potentially **broader rsETH holders** if Kelp chooses to spread the damage across the whole asset.
 
-That is why the loss question is more complicated than “rsETH holders got wiped.” If native mainnet rsETH is made whole, then the hardest hit lands lower in the stack: **Aave lenders**, holders of **bridged rsETH claims**, and any protocol that treated bridged rsETH as if it were as strong as native collateral.
+There is another reason the cleanup may stay messy for a while. Aave says the relevant WETH pools were basically **fully lent out** when it wrote the report. In simple terms, the fire exits are crowded. Even if bad positions need to be unwound, the system does not have much spare WETH sitting idle to make liquidation smooth.
 
-Our own scenario model makes that concrete. If bridge claims are honored in full, Aave’s projected shortfall can fall to **zero**. At **50% recovery**, the hole is still about **$62 million**. At **zero recovery**, it grows to roughly **$125 million**. The money was stolen once, but the final loss still depends on who is forced to absorb the broken claims left behind.
+That is also why the depositor pushback inside Aave governance matters. Their strongest argument is not the angry tone; it is the fairness logic. Many WETH lenders and Umbrella stakers argue they never knowingly underwrote **Kelp issuer risk** or **LayerZero bridge-verifier risk** at all. And the chain chronology partly supports their frustration: the exploit started on **Ethereum**, and the first big Aave monetization also happened on **Ethereum Core** before the L2 leg became the center of the public fight.
 
-### Why this may not be over
+There is a second community critique that is harder for Aave to brush aside. Aave was **not** the source of the break, but Aave did help set the size of the blast radius. Community members are now pointing at the decision to onboard rsETH across more markets, add **WETH debt** to the rsETH E-Mode on Core, and keep raising **supply caps** into a very crowded restaking loop. That does not prove misconduct. It does mean Aave’s own risk governance became part of the **damage-amplification story** once bad rsETH reached the protocol.
 
-The cheap lesson from this episode is “don’t use 1/1.” The harder lesson is that raw verifier counts may be misleading. A route that looks like **2/2** or **3/3** on paper may still behave like **1/1** if the verifiers rely on the same RPC providers, the same cloud footprint, the same failover logic, or the same operator stack. **Three locks do not help if they are all cut by the same locksmith.**
+### Who is responsible
 
-That is the real market risk now. The first shock was the theft itself. The second was the credit hit that traveled into Aave. The third may be a broader repricing across omnichain assets, bridge routes, and protocols that assumed a bigger verifier count meant a meaningfully safer system.
+The cleanest analogy here is a mansion, an Airbnb manager, and a lock company.
 
+- **Aave** was the mansion.
+- **Kelp** was the property manager renting it out.
+- **LayerZero** was the lock company.
+
+The burglars did not break the mansion walls. The property manager put a **cheap one-lock setup** on an expensive gate. But the lock company later said the attackers also tampered with part of the **lock system’s own wiring** — in this case, RPC infrastructure used by the LayerZero Labs verifier.
+
+So LayerZero is right about one thing: Kelp made the route much easier to trust than it should have. But that is **not enough** to clear LayerZero. From a user-risk perspective, the failure chain still ran through LayerZero-operated infrastructure.
+
+That leaves the responsibility stack looking like this:
+
+- The **attacker** stole the money.
+- **Kelp** made the route recklessly weak and still has not publicly told the market how losses will be allocated.
+- **LayerZero** cannot reduce the whole event to “bad customer settings,” because its own note says its verifier path was attacked through RPC infrastructure it relied on.
+- **Aave** did not cause the exploit, but it did become the place where bad collateral was turned into real borrowing power, and its existing risk setup helped determine how much value could be extracted once the bad collateral arrived.
+
+So when LayerZero says, in effect, “the customer should have bought four or five locks instead of one,” that is only half a defense. It may be true, but the lock company is still admitting that attackers got into part of its own lock system.
+
+### What we think happens next
+
+Our base case is **not** one of the clean extremes.
+
+A full “everyone shares the loss” outcome would hurt users who never touched the broken bridge path and would spread political pain across the whole rsETH holder base. A full “only L2 bridged rsETH eats the loss” outcome would create much nastier holes inside several Aave markets and would be hard to defend cleanly if rsETH is treated as a **single omnichain asset with equal claims**, not a basket of separate local tokens.
+
+That is exactly why Kelp’s silence matters so much. Kelp has said enough to acknowledge the exploit. It has **not** said enough on the question the market actually needs answered: **what class of holder gets made whole first, what class takes the haircut, and who is writing the check**. In practice, silence is not neutral. If Kelp keeps delaying a real allocation decision, the market will start to price that silence as a haircut.
+
+Our current prediction is that the eventual outcome is still most likely a **hybrid resolution**:
+- some amount of loss socialization,
+- some amount of recapitalization or outside support,
+- some amount of recovery from frozen or recoverable funds,
+- and a slow, governance-heavy reopening rather than a quick snap back.
+
+We think the DAO will try very hard to avoid both of the clean extremes. A pure global socialization would punish mainnet users who never touched the broken bridge path. A pure L2-only isolation would create brutal holes on Mantle, Arbitrum, and Base and would leave Kelp defending why an “omnichain fungible token” suddenly stopped being fungible when losses appeared.
+
+Our best guess is that **external recovery pressure rises before full socialization does**. In plain English: Aave, depositors, and service providers will first try to push the bill toward **Kelp**, **LayerZero**, and any recoverable pool of funds before they willingly crystallize the ugliest version of socialized loss. That does not mean they will succeed. It means that politically and reputationally, it is the first path the system will try.
+
+For the broader DeFi market, we think this incident changes three things even after the direct exploit is contained:
+
+1. **OFT / omnichain collateral will be repriced.**  
+   Tokens that looked “ETH-like” inside lending markets will now be judged much more harshly on bridge architecture and issuer discretion.
+
+2. **Risk teams will tighten route-dependent assets.**  
+   Expect lower caps, less generous E-Modes, more borrow-disabled listings, and much stricter scrutiny for assets whose safety depends on off-chain verifier stacks.
+
+3. **LayerZero risk will not disappear just because no second exploit is confirmed yet.**  
+   The market standard has changed from “how many DVNs are on the dashboard?” to “how independent are they really underneath?” Until protocols can answer that well, the risk discount remains.
+
+The short version is simple: the hack itself already happened, but the **final distribution of pain has not**. That part is still being decided by governance, recovery, and whatever the attacker does next.
 
 # Part II — hard in-depth explanation with data and code
 
@@ -68,34 +117,44 @@ That is the real market risk now. The first shock was the theft itself. The seco
    **Status:** confirmed_on_chain  
    Evidence: `E-PACKET-001`
 
-3. The attacker split the funds across **seven first-hop wallets**, then deposited **53,400 rsETH** into Aave and borrowed **52,834.498769 WETH**.  
+3. The attacker first split the funds across **seven first-hop wallets**, but the latest flow pass shows that was only the opening fan-out. The current traced state now shows about **106,466.435899 ETH** parked in two consolidation wallets, about **89,567.224128 rsETH** still posted as Aave collateral, and about **82,650.739499 WETH** still open as Aave debt across Ethereum and Arbitrum.  
    **Status:** confirmed_on_chain  
-   Evidence: `E-FLOW-001`, `E-LEND-001`
+   Evidence: `E-FLOW-001`, `E-FLOW-002`, `E-FLOW-003`
 
-4. The relevant Kelp routes on Ethereum ↔ Unichain and Ethereum → Arbitrum resolve to **1 required DVN / 0 optional DVNs / 42 confirmations**, which the collector tags as **red**.  
+4. The current-status scan found **0 direct labeled CEX / mixer signals** across the seven first-hop wallets and the two consolidation wallets. The only confirmed non-trivial exit-style route so far is a small **0.5 ETH** Arbitrum `MetaBridge` transaction that moved through **Mayan / Circle** infrastructure, but its final landing point has not yet been matched back into the attacker cluster on mainnet.  
+   **Status:** confirmed_on_chain  
+   Evidence: `E-FLOW-003`, `E-FLOW-004`
+
+5. The relevant Kelp routes on Ethereum ↔ Unichain and Ethereum → Arbitrum resolve to **1 required DVN / 0 optional DVNs / 42 confirmations**, which the collector tags as **red**.  
    **Status:** confirmed_on_chain  
    Evidence: `E-ROUTE-001`
 
-5. A later Unichain transaction with the **same GUID** exists, but it is economically and semantically inconsistent with the exploit delivery: later timestamp, different recipient, different amount, different payload hash, and mismatched economic debit.  
+6. A later Unichain transaction with the **same GUID** exists, but it is economically and semantically inconsistent with the exploit delivery: later timestamp, different recipient, different amount, different payload hash, and mismatched economic debit.  
    **Status:** confirmed_on_chain  
    Evidence: `E-SOURCE-001`
 
-6. LayerZero later stated publicly that the attack targeted its DVN’s downstream RPC infrastructure and that Kelp was running a **1/1 DVN** route.  
+7. LayerZero later stated publicly that the attack targeted downstream RPC infrastructure used by the LayerZero Labs DVN and argued the affected Kelp route was a **1/1 DVN** path.  
    **Status:** public_statement  
-   Public references: `[P4]`, `[P5]`, `[P6]`
+   Public references: `[P4]`
 
-7. Aave publicly stated its contracts were not exploited, froze rsETH / wrsETH markets, later said Ethereum mainnet rsETH is fully backed, and also said WETH reserves remain frozen as a precaution.  
+8. Aave publicly stated its contracts were not exploited, froze rsETH / wrsETH markets, later said Ethereum mainnet rsETH is fully backed, and also said WETH reserves remain frozen as a precaution.  
    **Status:** public_statement  
    Public references: `[P1]`, `[P2]`
+
+9. Aave’s April 20 incident report modeled two public loss-allocation envelopes: about **$123.7M** of total bad debt if losses are socialized across all rsETH, and about **$230.1M** if losses are isolated to L2 rsETH. It also said no official Kelp decision on loss allocation or recovery had been publicly confirmed at the time of writing.  
+   **Status:** public_statement  
+   Public references: `[P8]`
 
 ### 1.2 What this means technically
 
 The current best technical synthesis is:
 
 - the exploit is **fully real on destination chain**;
-- the destination release and downstream monetization are already well proven;
+- the destination release and first-stage monetization are already well proven;
 - the relevant Kelp route was indeed **single-DVN and red**;
 - the later same-GUID source artifact means the **source-side narrative is still not fully closed**;
+- the updated flow state now looks more like **multi-chain staging and position management** than a completed cash-out;
+- the only confirmed non-trivial exit-style leg so far is the small **0.5 ETH** Mayan / Circle path, and even that leg remains unresolved on the destination side;
 - LayerZero’s later note offers an operational explanation involving compromised verifier infrastructure, but that explanation still needs off-chain logs for full independent confirmation.
 
 **Status:** strong_inference
@@ -111,10 +170,12 @@ The current best technical synthesis is:
 | 2026-04-18T17:38:47+00:00 to 2026-04-18T17:50:23+00:00 | Two first-hop wallets supplied 53,400 rsETH to Aave V3 Ethereum. | `E-FLOW-001`, `E-LEND-001` |
 | 2026-04-18T17:40:11+00:00 to 2026-04-18T17:52:47+00:00 | Those wallets borrowed 52,834.498769 WETH in five borrow events. | `E-FLOW-001` |
 | 2026-04-18T17:42:23+00:00 to 2026-04-18T18:04:23+00:00 | Six bridge-out transactions moved 39,742.795185625677 rsETH out of the first-hop wallets. | `E-FLOW-001`, `E-FLOW-002` |
-| 2026-04-18T17:44:47+00:00 to 2026-04-18T19:20:11+00:00 | 75,700.74742353575 ETH was consolidated into the shared post-borrow wallet. | `E-FLOW-001`, `E-FLOW-002` |
+| 2026-04-18T17:44:47+00:00 to 2026-04-18T19:20:11+00:00 | 75,700.74742353575 ETH was consolidated into the shared post-borrow wallet on mainnet. | `E-FLOW-001`, `E-FLOW-002` |
 | 2026-04-18T18:07:47+00:00 | One confirmed MetaSwap transaction exchanged 3,905.849046033 wstETH. | `E-FLOW-001` |
+| 2026-04-18T18:28:06+00:00 | One tracked wallet sent 0.5 ETH through an Arbitrum MetaBridge route that resolves through Mayan / Circle infrastructure. | `E-FLOW-004` |
 | 2026-04-19T06:13:45+00:00 | A same-GUID source tx appeared later on Unichain with a 0.001 rsETH payload to a different recipient. | `E-SOURCE-001` |
 | 2026-04-19T22:26:06+00:00 | Nonce 309 shows the sender remained active after the same-GUID tx. | `E-SOURCE-001` |
+| 2026-04-20T16:27:02+00:00 | Current-status scan found no direct labeled CEX / mixer cash-out; the main value remains parked in two consolidation wallets or tied up in open Aave positions. | `E-FLOW-003`, `E-FLOW-004` |
 
 Public overlay:
 - Aave Guardian froze rsETH / wrsETH markets beginning at **18:52 UTC** on April 18.  
@@ -267,7 +328,7 @@ That final gap is why LayerZero’s public DVN / RPC explanation is useful, but 
 
 ---
 
-## 4. Money-flow reconstruction
+## 4. Money-flow reconstruction and current-status update
 
 ### 4.1 First-hop rsETH distribution
 
@@ -281,14 +342,16 @@ That final gap is why LayerZero’s public DVN / RPC explanation is useful, but 
 | `0x8d11aeac74267dd5c56d371bf4ae1afa174c2d49` | 5,000 | `373dfc8aa9c4e4fd365a24bdf36cfb23f1770086d2568b85dcfd05467c890f23` |
 | `0xe9e2f48bb0018276391aec240abb46e8c3cad181` | 4,500 | `684ccb28d1a9fd7db9c21f3bdf92691c124c17858edd45ad37e07bfd7c26cd2f` |
 
-### 4.2 Aave usage by wallet
+The seven wallets above were the first distribution layer only. They should now be treated as the opening fan-out, not as the final resting place of the funds.
+
+### 4.2 Ethereum Aave monetization
 
 | Wallet | Supplied rsETH | Borrow events WETH | Snapshot debt WETH | Health factor |
 | --- | ---: | ---: | ---: | ---: |
 | `0x1F4C1c2e610f089D6914c4448E6F21Cb0db3adeF` | 53,000 | 52,440.582665 | 52,440.604916 | 1.026969117 |
 | `0x8d11AeAC74267DD5C56D371bf4AE1AFA174C2d49` | 400 | 393.916104 | 393.916104 | 1.031823612 |
 
-### 4.3 Bridge-out reconstruction
+### 4.3 Bridge-out reconstruction from Ethereum
 
 | Wallet | Wallet outflow rsETH | Packet amount rsETH | Arrival tx | Ethereum tx |
 | --- | ---: | ---: | --- | --- |
@@ -299,24 +362,86 @@ That final gap is why LayerZero’s public DVN / RPC explanation is useful, but 
 | `0xcbb24a6b4dafaaa1a759a2f413ea0eb6ae1455cc` | 9,299 | 9,299 | `12739d9340198de496ea3957830e8758a7bf50a270e2e856939aa77c286f1782` | `0x74e00914e0356491b46cba832bfddfbedf65fba6c4efb5cc8cf9c89e28b7ce85` |
 | `0x8d11aeac74267dd5c56d371bf4ae1afa174c2d49` | 4,600 | 4,600 | `e7f7178eb1821ed7a1924176a1901cdaed700d169ff33b2d4207c61c8fd7d5dd` | `0x5006bf68c52eac43da4138d834f7df9db6f6948d63e403c7005f17817b84c68e` |
 
-### 4.4 ETH consolidation
+### 4.4 Current money status as of 2026-04-20
 
-| From wallet | ETH | Tx hash |
+The current-state pass shows that the dominant pattern after the initial split is **cross-chain staging plus open Aave positions**, not a completed cash-out.
+
+| Bucket | Amount | What it means |
 | --- | ---: | --- |
-| `0x1f4c1c2e610f089d6914c4448e6f21cb0db3adef` | 52,440.676111 | `0xe21c3603917d55641267b12b9a4539e6fa48f2b5b40f7afb50c0e6d46ce4d7f6` |
-| `0xeba786c9517a4823a5cfd9c72e4e80bf8168129b` | 16,731.231215 | `0x868e114e1ce7020fdbbd81a055ab15ee80d435a015d74df8a4aad83865c00bcb` |
-| `0xbb6a6006eb71205e977eceb19fcad1c8d631c787` | 5,580.29 | `0x1f879cad6a610f4bef1bbbb993f79235388c5712d04aec6d9c876ce1d0814298` |
-| `0xcbb24a6b4dafaaa1a759a2f413ea0eb6ae1455cc` | 554.4 | `0x09b0345be434466a2a2062a79805b901f7953c69370be47767f58f3cb4e56ae3` |
-| `0x8d11aeac74267dd5c56d371bf4ae1afa174c2d49` | 394.011405 | `0x39c062498d6e9ffe09d308f3951d3c3abeb3d5faff878e8f73799921317271e1` |
-| `0xcbb24a6b4dafaaa1a759a2f413ea0eb6ae1455cc` | 0.138692 | `0xb3b28edc5d13269470384155315017370c45f33109b3cd9b26423a3e3b3608a5` |
+| Parked ETH on Ethereum | 75,700.768397 | Mainnet consolidation wallet `0x5d3919...` still holds the main parked balance and shows no outbound txs in this pass. |
+| Parked ETH on Arbitrum | 30,765.667502 | Same-address Arbitrum consolidation wallet also holds a large parked balance with no outbound txs in this pass. |
+| Open Aave collateral on Ethereum | 53,400 rsETH | Mainnet portion of the attacker’s still-open lending structure. |
+| Open Aave collateral on Arbitrum | 36,167.224128 rsETH | Arbitrum portion of the still-open lending structure. |
+| Open Aave debt across tracked wallets | 82,650.739499 WETH | Combined debt still outstanding across the current traced cluster. |
+| Direct mixer / CEX signals | 0 | No direct labeled Tornado, Railgun, Coinbase, Kraken, or Binance deposits found from the seven first-hop wallets or the two consolidation wallets in this pass. |
+| Confirmed bridge-out from first hops | 39,742.795185 rsETH | Value bridged out of Ethereum first-hop wallets with arrival packets confirmed. |
 
-### 4.5 Confirmed swap
+### 4.5 Wallet state after the first-hop phase
 
-| Wallet | Token | Amount | Tx hash |
-| --- | --- | ---: | --- |
-| `0xeba786c9517a4823a5cfd9c72e4e80bf8168129b` | `wstETH` | 3,905.849046 | `0x256117bc7e4f947766bdc8d8f607bc41adbf8989aa701dbd7c80e0065a424143` |
+| Wallet | Mainnet rsETH collateral | Mainnet WETH debt | Arbitrum rsETH collateral | Arbitrum WETH debt | Status note |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `0x1b748b...6f644c` | 0 | 0 | 8,000 | 7,880.529153 | sent 7,877.39 ETH to Arbitrum consolidation; one 0.5 ETH MetaBridge tx |
+| `0x1f4c1c...b3adef` | 53,000 | 52,460.903839 | 0 | 0 | sent 52,440.676111 ETH to mainnet consolidation |
+| `0x8d11ae...4c2d49` | 400 | 394.068583 | 1,024.428943 | 28.68939 | sent 394.011405 ETH to mainnet consolidation; sent 998.897 ETH to Arbitrum consolidation |
+| `0xbb6a60...31c787` | 0 | 0 | 770 | 758.500625 | sent 5,580.29 ETH to mainnet consolidation; sent 758.450236 ETH to Arbitrum consolidation |
+| `0xcbb24a...1455cc` | 0 | 0 | 9,299 | 4,309.236975 | sent 554.538692 ETH to mainnet consolidation; sent 4,317.799554 ETH to Arbitrum consolidation |
+| `0xe9e2f4...cad181` | 0 | 0 | 4,500 | 4,432.797516 | sent 4,431.172 ETH to Arbitrum consolidation |
+| `0xeba786...68129b` | 0 | 0 | 12,573.795185 | 12,386.013419 | sent 16,731.231215 ETH to mainnet consolidation; sent 12,381.958711 ETH to Arbitrum consolidation |
 
-### 4.6 Flow-logic controls enforced by the pipeline
+This table is the clearest proof that the seven-wallet phase evolved into a **multi-chain lending-and-parking structure** rather than a one-step liquidation.
+
+### 4.6 Decoded onward moves after the seven-wallet fan-out
+
+1. **Ethereum bridge example**  
+   Tx `0xb4572affd2f6c85bb5ca2839dfb6e0832568ac2750ebb312d461fd40537d8a00` at `2026-04-18 17:43:35 UTC` is a verified `LZMultiCall.execute(...)` bundle from `0xe9e2...`. It pulls 4,500 rsETH from the wallet with `TransferDelegate.delegateTransferFrom`, approves the Kelp OFT adapter, sends the tokens to LayerZero destination EID `30110` (Arbitrum) back to the same wallet address, and then sweeps leftovers. The LayerZero fee was `0.00003877326 ETH`.
+
+2. **Arbitrum MetaBridge example**  
+   Tx `0x8b98715f8787259d921014db8b1017c6b3eadaf1973bdd7c3e12c48976a2b7d5` at `2026-04-18 18:28:06 UTC` is a verified `MetaBridge.bridge("mayanFeeDynamic", ETH, 0.5, bytes)` call from `0x1b748...`. The bridge stack resolves on-chain to `MetaBridge -> spender -> adapter -> MayanForwarder2`.
+
+3. **Value split inside the MetaBridge tx**  
+   Internal calls show:
+   - `0.004375 ETH` to `0x56Ca...` (a Gnosis Safe proxy)
+   - `0.495625 ETH` into `MayanForwarder2.swapAndForwardEth`
+
+4. **Swap-path breakdown inside the 0.5 ETH leg**
+
+| Swap venue | WETH in | USDC out |
+| --- | ---: | ---: |
+| `UniswapV3Pool` | 0.024781 | 58.430898 |
+| `PancakeV3Pool` | 0.309721 | 730.113473 |
+| `AlgebraPool` | 0.161123 | 379.818573 |
+
+5. **Circle burn and unresolved destination**  
+   The forwarder event confirms that the Arbitrum leg converted `0.495625 ETH` into exactly `1,168.362944 USDC` before handing that USDC to `FastMCTP`. The Circle `DepositForBurn` event then shows:
+   - burn amount: `1,168.362944 USDC`
+   - destination domain: `1` (Ethereum)
+   - mint recipient: `0xC1062b7C5Dc8E4b1Df9F200fe360cDc0eD6e7741`
+   - max fee: `0.167124 USDC`
+
+   The hook data still contains the first-hop wallet `0x1b748...`, which preserves attribution through the route. But on the destination side, we did **not** find a direct mainnet token receipt from this leg into either `0x1b748...` or the main consolidation wallet `0x5d3919...`, and we did **not** isolate an exact `1,168.362944 USDC` transfer row on the mainnet `FastMCTP` address. So the final landing point of this small exit-style leg remains open.
+
+### 4.7 What the updated flow pattern implies
+
+The cleanest interpretation is that the cluster still looks like an **active position-management operation**, not a completed off-ramp. Four observations support that reading:
+
+1. **Large parked balances** — about `106,466.435899 ETH` sits in two consolidation wallets rather than being distributed to many labeled exit points.
+2. **Borrow-now, sell-later behavior** — a large portion of rsETH is still posted as collateral against live WETH debt instead of being fully unwound.
+3. **No large identified off-ramp** — the current pass found no direct deposits to labeled CEXs or common mixer rails from the main cluster.
+4. **Small bridge probe** — the `0.5 ETH` Mayan / Circle leg is meaningful because it shows the cluster tested another route, but it is too small to count as a bulk exit.
+
+That combination is most consistent with an attacker who is:
+- fragmenting and re-staging funds across chains,
+- borrowing against stolen assets to obtain liquid ETH without instantly dumping all collateral,
+- parking large balances while waiting for response conditions to change,
+- and probing alternative exit rails with small-value transactions before committing size.
+
+This is still an inference about intent, not direct proof of the final laundering plan. But it is the best explanation for the observed structure.
+
+**Conclusion:** the strongest current answer to “where is the money now?” is that most of it still appears to be inside the attacker’s own multi-chain staging system, not visibly cashed out.  
+**Status:** confirmed_on_chain (state); strong_inference (intent)  
+Evidence: `E-FLOW-001`, `E-FLOW-002`, `E-FLOW-003`, `E-FLOW-004`
+
+### 4.8 Flow-logic controls enforced by the pipeline
 
 The canonical flow stage applied conservative clustering rules:
 
@@ -326,15 +451,39 @@ The canonical flow stage applied conservative clustering rules:
 
 That matters because it reduces false positives in the flow graph. The cluster reconstruction is specific, not speculative.
 
-**Conclusion:** the reconstructed attacker path is now concrete: seven first hops, two Aave collateral accounts, six bridge-outs, one confirmed swap, and one shared ETH consolidation wallet.  
+**Conclusion:** the reconstructed attacker path is now concrete: seven first hops, open Aave positions on two chains, six confirmed Ethereum bridge-outs, one confirmed swap, one small MetaBridge / Mayan / Circle leg, and two parked ETH consolidation wallets.  
 **Status:** confirmed_on_chain  
-Evidence: `E-FLOW-001`, `E-FLOW-002`, `E-LEND-001`
+Evidence: `E-FLOW-001`, `E-FLOW-002`, `E-FLOW-003`, `E-FLOW-004`
+
 
 ---
 
-## 5. Aave exposure and shortfall math
+## 5. Aave exposure, public bad-debt scenarios, and cleanup constraints
 
-### 5.1 Snapshot inputs
+### 5.0 Why this section changed
+
+Our earlier internal model captured the **mainnet loss surface** well, but it did not have Aave’s full private market-by-market scenario work. The April 20 Aave governance report closes that gap by publishing:
+- the attacker position totals Aave is using,
+- two explicit loss-allocation scenarios,
+- chain-by-chain bad-debt tables,
+- and the liquidity / coverage constraints that matter for resolution.
+
+So this section now uses **two lenses**:
+
+1. **Our canonical on-chain model** — useful for the early mainnet shock absorber math.
+2. **Aave’s public multi-market scenario model** — useful for the full range of downstream bad-debt outcomes across affected markets.
+
+### 5.1 Canonical snapshot and our early mainnet model
+
+#### Scope note
+
+The scenario matrix below is the **original Ethereum-mainnet loss model** from the canonical lending snapshot. It captures the first and most visible Aave loss surface created by the exploit.
+
+The later money-status pass in Section 4 shows that the attacker also carried part of the structure onto **Arbitrum**, where additional rsETH collateral and WETH debt are still visible. Those later Arbitrum positions expand the live risk footprint, but they were **not yet folded into** the original internal scenario matrix.
+
+So Sections 5.1–5.3 should be read as the **baseline mainnet model**, not the full multi-market end-state.
+
+#### Snapshot inputs
 
 - Snapshot block: `24908370`
 - Oracle prices:
@@ -343,20 +492,20 @@ Evidence: `E-FLOW-001`, `E-FLOW-002`, `E-LEND-001`
 - Liquidation bonus: `10750 bps` → multiplier `1.075`
 - Health-factor validation passed: `true`
 
-### 5.2 Formula used by the canonical analyzer
+#### Formula used by the canonical analyzer
 
 ```text
 recoverable_collateral_value_usd = collateral_value_usd * recovery_factor / liquidation_bonus_multiplier
 projected_shortfall_usd = max(0, debt_value_usd - recoverable_collateral_value_usd)
 ```
 
-The idea is simple:
+The logic is straightforward:
 - start with collateral value,
 - haircut it by a scenario-specific recovery factor,
-- divide by liquidation bonus,
-- compare what remains to debt.
+- divide by the liquidation bonus multiplier,
+- compare the remaining value against debt.
 
-### 5.3 Scenario matrix
+#### Internal scenario matrix
 
 | Scenario | Recoverable collateral USD | Projected shortfall USD |
 | --- | ---: | ---: |
@@ -366,22 +515,149 @@ The idea is simple:
 | `bridge_claim_zero` | $0.00 | $124,939,376.89 |
 | `partial_recap` | $94,232,609.70 | $30,706,767.19 |
 
-### 5.4 Interpretation
+#### What our internal model says
 
-This table answers a central dispute in the market:
+This table answers the **mainnet** version of the question.
 
-- If full recovery / honorability is preserved, the Aave shortfall closes.
-- If only half the bridge claim value is economically recoverable, the hole is already around **$62.12M**.
-- If the bridge-claim layer fully fails, the modeled hole is around **$124.94M**.
+- If economic recoverability is preserved, the modeled mainnet shortfall closes.
+- If only half the claim value is economically recoverable, the modeled mainnet hole is already about **$62.1M**.
+- If the bridge-claim layer fully fails, the modeled mainnet hole is about **$124.9M**.
 
-So the right question is not simply “Did Aave lose money?”  
-The right question is: **How much of the rsETH posted into Aave is still economically recoverable, and by whom?**
+That is why the correct question was never just “how much did the attacker borrow?”  
+It was: **how much of the posted rsETH remains economically money-good, and who honors it?**
 
-That is why Aave lenders were the immediate shock absorbers, but not necessarily the final permanent loss-bearers.
+### 5.2 Aave’s public incident report: the full downstream market picture
 
-**Conclusion:** Aave’s realized long-term loss is a function of bridge-claim recovery, not just of the initial borrow amount.  
-**Status:** confirmed_on_chain (model); strong_inference (ultimate loss bearer)  
-Evidence: `E-LEND-001`
+Aave’s April 20 report adds the broader downstream frame.
+
+#### Aave’s public position summary
+
+Aave says the attacker deposited **89,567 rsETH** into Aave and borrowed about **82,650 WETH** plus **821 wstETH** across Ethereum Core and Arbitrum. It also says seven attacker addresses still had active rsETH-backed loans, with health factors clustered around **1.01 to 1.03** at the time of writing.
+
+That aligns closely with the live wallet-state picture in our own flow update.
+
+#### Scenario 1: uniform socialization of losses
+
+Aave’s first scenario assumes the missing bridge backing is spread across the **entire rsETH supply**, not just the bridged copies.
+
+Its public formula is:
+
+```text
+depeg = unbacked / (original supply + unbacked)
+      = 112,204 / (629,689 + 112,204)
+      = 15.12%
+```
+
+Under that framing:
+- every rsETH retains about **84.89%** of its oracle value,
+- liquidations proceed at the lower value,
+- and the remaining shortfall lands as bad debt where the collateral buffer is no longer enough.
+
+#### Aave public table — Scenario 1
+
+| Chain | Reserve | Bad debt (USD) | Bad debt (tokens) | Reserve shortfall |
+| --- | --- | ---: | ---: | ---: |
+| Ethereum | WETH | $91,792,866 | 39,571.09 | 1.54% |
+| Mantle | WETH | $10,379,118 | 4,480.24 | 9.54% |
+| Arbitrum | WETH | $10,301,148 | 4,454.48 | 3.11% |
+| Base | WETH | $6,115,107 | 2,642.67 | 3.00% |
+| Ethereum | wstETH | $3,071,495 | 1,074.50 | 0.10% |
+| Ink | WETH | $1,722,722 | 744.49 | 2.23% |
+| Arbitrum | wstETH | $246,704 | 86.57 | 0.44% |
+| Linea | WETH | $79,561 | 34.34 | 0.24% |
+| Avalanche | WETH.e | $6 | 0.003 | 0.00% |
+| Base | wstETH | $0 | 0.00 | 0.00% |
+| **Total** |  | **$123,708,727** |  |  |
+
+Aave notes that **Ethereum Core** absorbs the biggest absolute loss in this scenario, while **Mantle** is worst on a proportional basis.
+
+### 5.3 Scenario 2: losses isolated to bridged L2 rsETH
+
+Aave’s second scenario treats Ethereum mainnet rsETH as fully backed by Kelp’s staking deposits, while treating the **remote-chain rsETH claims** as backed only by what still sits in the adapter.
+
+Its public backing-ratio math is:
+
+```text
+adapter backing ratio = 40,373 / 152,577 = 26.46%
+```
+
+That implies a **73.54% haircut** to L2 rsETH collateral if L2 holders are left to absorb the bridge shortfall on their own.
+
+A useful plain-English analogy is: there are still **152,577 claim tickets** outstanding for the remote side, but only about **40,373 units** are clearly left in the coat room.
+
+#### Aave public table — Scenario 2
+
+| Chain | Reserve | Bad debt (USD) | Bad debt (tokens) | Reserve shortfall |
+| --- | --- | ---: | ---: | ---: |
+| Mantle | WETH | $77,705,661 | 33,542.33 | 71.45% |
+| Arbitrum | WETH | $88,412,200 | 38,231.69 | 26.67% |
+| Base | WETH | $47,504,315 | 20,529.18 | 23.28% |
+| Ink | WETH | $13,925,510 | 6,018.01 | 18.00% |
+| Arbitrum | wstETH | $1,678,949 | 589.17 | 3.03% |
+| Linea | WETH | $884,348 | 381.69 | 2.68% |
+| Base | USDC | $2,564 | 2,564.58 | 0.00% |
+| Avalanche | WETH.e | $32 | 0.013 | 0.00% |
+| Base | wstETH | $3 | 0.001 | 0.00% |
+| **Total** |  | **$230,113,582** |  |  |
+
+This is the much harsher version. Under it, the biggest pressure lands on **Mantle**, **Arbitrum**, and **Base**, while Ethereum Core is largely spared.
+
+### 5.4 Aave’s own comparison table
+
+Aave also published a direct debt-asset comparison:
+
+| Debt asset | Scenario 1 bad debt (tokens) | Scenario 1 bad debt (USD) | Scenario 2 bad debt (tokens) | Scenario 2 bad debt (USD) |
+| --- | ---: | ---: | ---: | ---: |
+| WETH | 51,927.30 | $120,390,522 | 98,702.90 | $228,432,035 |
+| wstETH | 1,161.08 | $3,318,200 | 589.17 | $1,678,952 |
+| USDC | 0.00 | $0 | 2,564.58 | $2,564 |
+| WETH.e | 0.003 | $6 | 0.013 | $32 |
+| **Total** |  | **$123,708,727** |  | **$230,113,582** |
+
+The most important takeaway is that the final damage is driven less by the attacker’s wallet choreography than by the **socialization boundary** Kelp ultimately chooses.
+
+### 5.5 Coverage plans and cleanup constraints
+
+Aave’s public report adds two more pieces that matter for forward risk.
+
+#### Aave balance-sheet and coverage context
+
+Aave says that as of April 20:
+- the DAO treasury held about **$181M** of assets,
+- including about **$62M** of ETH-correlated assets,
+- about **$54M** in AAVE,
+- and about **$52M** in stablecoins.
+
+It also says service providers were already working with ecosystem participants on potential support for a bad-debt resolution.
+
+That matters because it suggests the question is not “does Aave survive?” so much as “who absorbs how much pain, and through what governance path?”
+
+#### Umbrella module implications
+
+Aave says that under **Scenario 1**, Ethereum Core bad debt could make the **WETH Umbrella module** relevant as a possible partial coverage source. It sized that module at **23,507.63 WETH** (about **$54.06M** at the time of writing). But it also warned that much of that stake had already entered cooldown, which is why it recommended pausing the module to preserve effective coverage.
+
+Under **Scenario 2**, Aave says the Umbrella is **not** directly involved, because that module covers Ethereum Core reserves, while Scenario 2 pushes the real damage out to L2 markets.
+
+#### WETH utilization and liquidation friction
+
+Aave also says the WETH reserves on **Ethereum, Arbitrum, Base, Linea, and Mantle** were all at **100% utilization**, with idle balances below **$20** on every chain it highlighted.
+
+That means liquidation can become slower and uglier than the word “liquidation” suggests. If a liquidator cannot readily pull underlying WETH out, they may instead receive **aWETH**, which keeps capital trapped in the reserve until utilization falls. In practice, that can slow cleanup and keep the market under stress longer.
+
+### 5.6 Combined reading
+
+Putting our internal model together with Aave’s public report gives a cleaner full picture:
+
+1. **Our early mainnet model was directionally right.**  
+   It correctly showed that Aave’s downside depends on economic recoverability of the rsETH claim layer, and it framed the mainnet range at roughly **$0 to $125M**.
+
+2. **Aave’s new public report shows the upper bound can be much worse.**  
+   Once the whole multi-market surface is modeled, the bad-debt range becomes roughly **$123.7M to $230.1M**, depending on where Kelp draws the loss-allocation line.
+
+3. **The final outcome is now as political as it is technical.**  
+   The exploit is on-chain history. The size and location of the final hole depends on decisions still outside Aave’s direct control: recovery, recapitalization, exchange-rate updates, and whether the haircut is spread broadly or concentrated on L2 claims.
+
+**Conclusion:** the new Aave report does not contradict our forensic model; it expands it. It shows that the real downstream loss surface is not just a mainnet Aave problem, but a multi-market resolution problem whose severity depends heavily on Kelp’s still-unpublished recovery and loss-allocation choices.
 
 ---
 
@@ -394,6 +670,7 @@ This section is important because public narratives diverged quickly.
 | “Aave was not exploited; the issue is scoped to rsETH.” | Aave governance thread and Aave updates. `[P1]`, `[P2]` | Strongly aligned. The exploit starts at Kelp’s adapter release and later hits Aave as collateral usage. | **Supported.** |
 | “Ethereum mainnet rsETH is fully backed.” | Aave update. `[P2]` | Consistent with scenario modeling where full claim honorability implies zero Aave shortfall. | **Plausible and currently aligned.** |
 | “Kelp paused rsETH contracts across mainnet and several L2s.” | Kelp statement. `[P3]` | Not an on-chain exploit proof, but consistent with observed containment behavior and later failed further drain attempts reported elsewhere. | **Supported as public response.** |
+| “Kelp has not yet publicly confirmed a final loss-allocation or recovery plan.” | Aave incident report; Kelp public posts. `[P3]`, `[P8]` | This is not an on-chain claim, but it accurately captures the current communication gap that now drives the bad-debt scenarios. | **Supported.** |
 | “LayerZero’s DVN / downstream RPC infrastructure was targeted and steered to malicious nodes.” | LayerZero incident note, relayed by multiple outlets. `[P4]` | Not independently provable from the current on-chain artifact set alone. | **Useful public explanation, but still needs off-chain logs for full independent confirmation.** |
 | “The incident was caused by Kelp’s 1/1 DVN configuration.” | LayerZero incident note. `[P4]` | Strongly aligned with route matrix showing `1 required / 0 optional` on relevant routes. | **Supported as a major enabling condition.** |
 | “No other assets or applications were affected / there is no systemic risk.” | LayerZero incident note. `[P4]` | The current forensic set only proves the Kelp route failed; it does not audit every other route in the ecosystem. | **Not disproven, but not independently established. Risk review should remain open.** |
@@ -407,6 +684,8 @@ The problem is that the same public note also says:
 - malicious nodes influenced verifier behavior,
 - and this enabled forged cross-chain acceptance.
 
+Kelp’s communication posture is incomplete in a different way. Kelp has publicly acknowledged the exploit and later posted extra context, but as of Aave’s April 20 report there was still **no publicly confirmed final plan** for loss allocation or recovery. That is why the most important market variable now sits outside the packet trace itself.
+
 So if users relied on LayerZero’s verification path to decide whether a packet was real, then LayerZero is still part of the trusted system that failed from a user-risk perspective.
 
 The most precise statement is:
@@ -415,6 +694,65 @@ The most precise statement is:
 > But the current evidence plus LayerZero’s own note do point to a failure in the broader LayerZero-operated verification stack that users and integrators relied on.
 
 That is why the right accountability answer is not “Kelp only” and not “LayerZero only.” It is **shared exploit-layer responsibility**.
+
+### 6.2 Community pushback worth taking seriously
+
+The governance reaction now matters because it shows where the final resolution will meet resistance.
+
+#### A. Fairness and liability pushback
+
+A recurring argument from depositors and Umbrella stakers is simple:
+
+- they knowingly underwrote **Aave market risk**,
+- but they did **not** knowingly underwrite **Kelp issuer risk** or **LayerZero verifier / bridge risk**.
+
+That is a normative governance argument, not an on-chain fact. But it is strengthened by two factual points:
+
+1. the exploit started on **Ethereum**, not on an L2-only venue;
+2. the first large Aave monetization step also happened on **Ethereum Core** before the secondary L2 staging became the center of the public fight.
+
+Aave’s own incident report also makes clear that the **socialization boundary** is still an open variable, and that choosing “all rsETH holders share the loss” versus “L2 holders absorb the loss” changes the per-token impact by roughly **5×**. A prominent community response on that thread goes even further, arguing that rsETH’s OFT structure implies a **shared unified supply** and equal claims, which would make “slash only L2” a policy choice rather than a structural inevitability.  
+Public references: `[P8]`, `[P12]`
+
+**Our reading:** that community pushback is analytically strong.  
+“L2-only bears the loss” should be described as a **governance choice**, not as a mechanical law of the system.
+
+#### B. Aave risk-governance amplification critique
+
+A second cluster of community criticism focuses on Aave’s own pre-exploit risk path.
+
+Public governance records show that:
+- rsETH was onboarded to **Arbitrum and Base**,
+- **WETH debt** was later added to the rsETH LST E-Mode on Ethereum Core to enable rsETH/WETH looping,
+- and on **April 9, 2026** the Ethereum Core rsETH supply cap was recommended to rise from **480,000 to 530,000** after cap utilization reached **99.9%**, while Mantle wrsETH was also recommended for a cap increase.  
+Public references: `[P9]`, `[P10]`, `[P11]`
+
+Those are not accusations. They are governance facts.
+
+The stronger community claim — that this proves corruption, theft, or a conflict-of-interest conspiracy — is **not established** by the current evidence.
+
+The narrower claim is much stronger:
+
+> Aave did not create the exploit, but Aave’s listing and parameter choices materially increased the amount of good debt that could be extracted once unbacked rsETH entered the protocol.
+
+That narrower claim is consistent with:
+- the attack chronology,
+- the attacker’s own use of Aave as the monetization venue,
+- and the governance history around rsETH expansion, E-Mode leverage, and cap increases.
+
+#### C. What we accept and what we reject
+
+**Accepted as strong current synthesis**
+- Aave contracts were not hacked.
+- Kelp and LayerZero sit closer to the root cause than Aave depositors do.
+- Aave’s own governance and risk settings amplified the downstream loss surface once the exploit succeeded.
+
+**Rejected as currently unproven**
+- claims of coordinated theft by Aave service providers,
+- claims that Aave directly caused the exploit,
+- and confident predictions about court outcomes or liability judgments.
+
+That distinction matters. The community’s angriest comments often mix a valid **fairness critique** and a valid **risk-governance critique** with much weaker claims that are not yet proved.
 
 ---
 
@@ -484,6 +822,7 @@ That is the correct systemic-risk lesson.
 | Kelp rsETH route owners | Owned the local OApps, peer mappings, and single-required-DVN route shape visible in the route matrix. | confirmed_on_chain |
 | LayerZero verification path | Accepted the exploit delivery on a red corridor; public note says DVN / RPC infrastructure was compromised. | strong_inference + public_statement |
 | Aave V3 Ethereum | Did not originate the exploit, but supplied the borrow surface that converted released rsETH into good assets. | confirmed_on_chain / strong_inference |
+| Aave governance / risk configuration | Public records show rsETH expansion across markets, WETH debt added to Core E-Mode, and cap increases into heavy looping demand. These choices did not create the exploit, but they expanded the downstream borrow surface once bad rsETH hit the protocol. | public_record / strong_inference |
 | Bridged rsETH users / dependent protocols | Likely exposed through claim impairment and market freezes if bridge recoverability is not made whole. | strong_inference |
 | Native mainnet rsETH holders | Not currently the clearest first-loss class if full backing is honored. | public_statement + strong_inference |
 
@@ -611,7 +950,7 @@ If this report is used as a baseline for additional autonomous investigation, th
    Map nominal DVNs to possible shared RPC / failover / operator dependencies to estimate effective threshold.
 
 5. **Extended money-flow tracing**  
-   Continue from the shared consolidation wallet and any bridge destinations to measure laundering progress and potential recoverability.
+   Continue from the Ethereum and Arbitrum consolidation wallets, match the unresolved Mayan / Circle destination leg, and watch for the first true off-ramp into exchanges, mixers, OTC sinks, or further bridge hops.
 
 6. **Recovery tracking**  
    Watch Kelp, Aave, and bridge claim paths for actual honorability decisions rather than assumed outcomes.
@@ -629,9 +968,12 @@ If this report is used as a baseline for additional autonomous investigation, th
    - downstream protocols such as Aave?
 5. Which other LayerZero routes are nominally multi-DVN but operationally correlated enough to have low effective thresholds?
 6. Does a broader endpoint-global scan show any historical library / delegate / config changes not yet captured in the focused exploit-window collector?
-7. Will Aave, or any other downstream protocol, absorb residual losses, or will Kelp / counterparties fully recapitalize affected claims?
+7. Can the small `0.5 ETH` Mayan / Circle leg be matched to its final Ethereum destination and then extended into any later hop?
+8. When will the parked `~106,466 ETH` and still-open Aave positions start to unwind, and through which routes?
+9. Will Aave, or any other downstream protocol, absorb residual losses, or will Kelp / counterparties fully recapitalize affected claims?
 
 These are not minor details. They are the difference between “contained incident” and “multi-stage systemic repricing.”
+
 
 ---
 
@@ -643,18 +985,30 @@ The canonical forensic evidence already proves the central mechanical story:
 - the adapter released **116,500 canonical rsETH**,
 - the attacker split and monetized those tokens,
 - Aave became the main downstream venue used to extract WETH,
-- and the relevant Kelp routes were configured as **single-DVN red corridors**.
+- the relevant Kelp routes were configured as **single-DVN red corridors**,
+- and the later flow state now shows that the bulk of value is still **parked or pledged**, not visibly cashed out.
 
-The best current synthesis is that this was **not** an Aave smart-contract exploit. It was a **bridge-verification / lockbox-release exploit** that became an Aave lender-loss problem.
+The best current synthesis is that this was **not** an Aave smart-contract exploit. It was a **bridge-verification / lockbox-release exploit** that became an Aave lender-loss problem and then evolved into a still-open multi-chain fund-staging operation.
+
+A second conclusion now deserves to be stated more directly: Aave did not cause the exploit, but Aave’s own governance path — rsETH expansion across markets, WETH-enabled looping, and larger caps into concentrated restaking demand — helped determine how large the downstream damage could become once unbacked rsETH entered the system.
 
 The public LayerZero note adds an important operational explanation — DVN / RPC compromise and malicious failover steering — but the on-chain artifact set does not independently close that final root-cause loop without off-chain logs. That matters because accountability should be assigned carefully: Kelp’s 1/1 route shape is clearly implicated, but LayerZero’s attempt to position itself as outside the failure is too narrow if its verification stack was the path that accepted the forged packet.
+
+The updated money-flow pass also changes the operational picture. The seven wallets were only the starting layer. The dominant pattern now is:
+- parked ETH in two consolidation wallets,
+- live Aave collateral / debt positions across chains,
+- no direct labeled mixer / CEX cash-out in the main cluster,
+- and one small unresolved Mayan / Circle exit-style probe.
+
+That combination is most consistent with an attacker who is still **staging, testing, and preserving optionality** rather than an attacker who has already completed a bulk exit.
 
 The broadest technical lesson is the one agents should carry forward:
 
 > **On omnichain systems, nominal verifier count is not enough.  
 > The real security variable is route-specific effective threshold: the number of truly independent failure domains that must be compromised to push a false packet through.**
 
-Until that metric is measured route by route, the incident should be treated as **open from a systemic-risk perspective**, even if the direct exploit transaction itself is now well understood.
+Until that metric is measured route by route, and until the parked funds begin to unwind or are frozen / recovered, the incident should be treated as **open from both a systemic-risk and money-flow perspective**, even if the direct exploit transaction itself is now well understood.
+
 
 ---
 
@@ -663,13 +1017,15 @@ Until that metric is measured route by route, the incident should be treated as 
 | Evidence ID | Path | Purpose |
 | --- | --- | --- |
 | `E-PACKET-001` | `artifacts/packet/exploit_decode.json` | Decoded Ethereum exploit receive, event table, and adapter reconciliation. |
-| `E-PACKET-002` | `artifacts/packet/canonical_packet.json` | Canonical packet row used for report top-line facts. |
+| `E-PACKET-002` | `artifacts/packet/canonical_packet.json` | Canonical packet row used for top-line exploit facts. |
 | `E-SOURCE-001` | `artifacts/packet/source_validation.json` | Unichain source search, comparison matrix, and nonce neighborhood. |
 | `E-ROUTE-001` | `artifacts/routes/route_matrix.json` | Directional route security matrix with DVNs, libraries, executor, and risk class. |
 | `E-ROUTE-002` | `artifacts/routes/config_changes.json` | Focused peer and ownership window scan plus endpoint scan limitation notes. |
 | `E-FLOW-001` | `artifacts/flows/flow_edges.json` | Canonical attacker flow edges, including Aave, bridge, swap, and consolidation paths. |
-| `E-FLOW-002` | `artifacts/flows/cluster_summary.json` | Cluster rules and totals used in the readable narrative. |
-| `E-LEND-001` | `artifacts/lending/scenario_exposures.json` | Snapshot wallet states, health-factor validation, and scenario shortfall math. |
+| `E-FLOW-002` | `artifacts/flows/cluster_summary.json` | Cluster rules and aggregate totals used in the readable narrative. |
+| `E-FLOW-003` | `artifacts/flows/current_money_status.json` | Current parked ETH, open Aave positions, and direct cash-out scan status. |
+| `E-FLOW-004` | `artifacts/flows/money_flow_decodes.json` | Decoded onward moves, including the MetaBridge / Mayan / Circle leg. |
+| `E-LEND-001` | `artifacts/lending/scenario_exposures.json` | Baseline Ethereum-mainnet snapshot, health-factor validation, and scenario shortfall math. |
 | `E-TIME-001` | `artifacts/timeline.csv` | Machine-readable timeline assembled from canonical packet and flow artifacts. |
 | `E-CLAIM-001` | `artifacts/claim_registry.jsonl` | Claim registry for top-line factual statements. |
 
@@ -688,38 +1044,62 @@ Most directly relevant code paths:
 
 The references below are included as context overlays to the canonical on-chain artifact set.
 
-- **[P1] Aave governance incident thread (freeze and scoping):**  
+- **[P1] Aave governance incident thread (initial freeze and scoping):**  
   *rsETH incident — 2026-04-18*  
   <https://governance.aave.com/t/rseth-incident-2026-04-18/24481>
 
-- **[P2] Aave update on X (mainnet fully backed; rsETH frozen; WETH reserves remain frozen):**  
-  *Aave status update*  
+- **[P2] Aave public status update (mainnet fully backed; rsETH frozen; WETH reserves remain frozen):**  
+  *Aave status update on X*  
   <https://x.com/aave/status/2045944827510939696>
 
-- **[P3] KelpDAO incident statement on X (paused rsETH contracts; investigating with LayerZero, Unichain, auditors, and security experts):**  
-  *KelpDAO status update*  
-  <https://x.com/KelpDAO/status/2045595819035046148>
+- **[P3] KelpDAO public incident acknowledgements:**  
+  *Initial pause / investigation update*  
+  <https://x.com/KelpDAO/status/2045595819035046148>  
+  *Additional context*  
+  <https://x.com/KelpDAO/status/2046332070277091807>
 
-- **[P4] LayerZero incident statement on X and contemporaneous relays (DVN / RPC poisoning, DDoS steering, 1/1 route blame, migration away from 1/1):**  
-  *LayerZero incident note*  
-  <https://x.com/LayerZero_Core/status/2046081551574983137>  
-  Secondary summaries used where X parsing was limited:  
-  <https://cryptobriefing.com/kelpdao-exploit-layers-of-compromise/>  
-  <https://www.techflowpost.com/en-US/newsletter/120308>
+- **[P4] LayerZero official incident statement:**  
+  *KelpDAO Incident Statement*  
+  <https://layerzero.network/blog/kelpdao-incident-statement>
 
-- **[P5] LayerZero protocol architecture docs (configuration per channel, DVNs, workers, verification/execution separation):**  
-  *LayerZero Protocol Architecture*  
-  <https://docs.layerzero.network/v2/concepts/layerzero-protocol-architecture>
+- **[P5] LayerZero pathway / integration guidance:**  
+  *LayerZero V2 Integration Checklist*  
+  <https://docs.layerzero.network/v2/tools/integration-checklist>  
+  *Security Stack (DVNs)*  
+  <https://docs.layerzero.network/v2/concepts/modular-security/security-stack-dvns>
 
-- **[P6] LayerZero OApp / OFT docs (send and receive config, requiredDVNCount examples, OFTAdapter lock/unlock behavior):**  
-  *LayerZero V2 OApp Quickstart*  
+- **[P6] LayerZero OFT / OApp documentation:**  
+  *LayerZero V2 OApp overview*  
   <https://docs.layerzero.network/v2/developers/evm/oapp/overview>  
-  *LayerZero V2 OFT Quickstart*  
+  *LayerZero V2 OFT quickstart*  
   <https://docs.layerzero.network/v2/developers/evm/oft/quickstart>
 
-- **[P7] CoinDesk market follow-up (Aave borrowing spike after the exploit):**  
+- **[P7] CoinDesk market follow-up used as narrative style reference:**  
   *A $300M borrowing spike on Aave signals liquidity crunch after exploit*  
   <https://www.coindesk.com/markets/2026/04/20/a-usd300m-borrowing-spike-on-aave-signals-liquidity-crunch-after-exploit>
+
+- **[P8] Aave’s detailed public incident report with bad-debt scenarios:**  
+  *rsETH Incident Report (April 20, 2026)*  
+  <https://governance.aave.com/t/rseth-incident-report-april-20-2026/24580>
+
+- **[P9] Aave governance record — rsETH / wrsETH supply-cap expansion shortly before the exploit:**  
+  *Risk Stewards: Change of Supply Caps on Aave V3 Core & Mantle / 2026.04.09*  
+  <https://governance.aave.com/t/risk-stewards-change-of-supply-caps-on-aave-v3-core-mantle-2026-04-09/24428>
+
+- **[P10] Aave governance record — WETH added to rsETH LST E-Mode on Core:**  
+  *[Direct to AIP] Add WETH to the rsETH LST E-Mode on Aave Core Instance*  
+  <https://governance.aave.com/t/direct-to-aip-add-weth-to-the-rseth-lst-e-mode-on-aave-core-instance/23425>
+
+- **[P11] Aave governance record — rsETH onboarded to Arbitrum and Base:**  
+  *[ARFC] Onboard rsETH to Arbitrum and Base V3 Instances*  
+  <https://governance.aave.com/t/arfc-onboard-rseth-to-arbitrum-and-base-v3-instances/20741>
+
+- **[P12] Aave governance community discussion used for depositor / staker pushback analysis:**  
+  *rsETH incident — 2026-04-18, discussion pages and comments*  
+  <https://governance.aave.com/t/rseth-incident-2026-04-18/24481?page=2>  
+  <https://governance.aave.com/t/rseth-incident-2026-04-18/24481?page=3>  
+  <https://governance.aave.com/t/rseth-incident-2026-04-18/24481?page=4>  
+  <https://governance.aave.com/t/rseth-incident-report-april-20-2026/24580/2>
 
 ---
 
@@ -732,9 +1112,9 @@ If an agent system needs machine-friendly top-line conclusions to seed additiona
 3. **Source proof:** later same-GUID artifact exists but is economically invalid as a clean source explanation.
 4. **Route shape:** relevant Kelp directions are `1 required / 0 optional`, i.e. red.
 5. **Main economic amplifier:** Aave collateralization and WETH borrowing.
-6. **Immediate shock absorbers:** Aave lenders and bridge-claim dependent holders.
-7. **Main unresolved variable:** recovery / honorability of bridge claims.
-8. **Accountability model:** attacker direct; Kelp primary application-layer owner; LayerZero materially implicated verification-stack operator; Aave downstream amplifier.
-9. **Systemic lesson:** nominal DVN count is insufficient; effective threshold must be audited.
-10. **Primary next tasks:** off-chain log acquisition, endpoint-global history backfill, route census, dependency mapping, and continued fund tracing.
-
+6. **Current attacker state:** bulk value still appears parked or pledged; completed cash-out is not yet proven.
+7. **Immediate shock absorbers:** Aave lenders and bridge-claim dependent holders.
+8. **Main unresolved variable:** recovery / honorability of bridge claims plus future movement of parked funds.
+9. **Accountability model:** attacker direct; Kelp primary application-layer owner; LayerZero materially implicated verification-stack operator; Aave downstream amplifier.
+10. **Systemic lesson:** nominal DVN count is insufficient; effective threshold must be audited.
+11. **Primary next tasks:** off-chain log acquisition, endpoint-global history backfill, route census, dependency mapping, destination-side Circle / Mayan matching, and continued fund tracing.

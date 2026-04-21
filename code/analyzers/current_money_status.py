@@ -44,6 +44,7 @@ ARB_A_RSETH = "0x6b030ff3fb9956b1b69f475b77ae0d3cf2cc5afa"
 ARB_VAR_DEBT_WETH = "0x0c84331e39d6658cd6e6b9ba04736cc4c4734351"
 ARB_METABRIDGE = "0x23981fc34e69eedfe2bd9a0a9fcb0719fe09dbfc"
 ARB_UNVERIFIED_HELPER = "0x5d3987fa25ca82f672bf6b009eba60f4dd7c7ccc"
+ARB_FROZEN_INTERMEDIARY = "0x0000000000000000000000000000000000000da0"
 
 TORNADO_AND_RAILGUN = {
     "0xa160cdab225685da1d56aa342ad8841c3b53f291": "Tornado 100 ETH",
@@ -65,6 +66,7 @@ LABELS = {
     ARB_WETH_GATEWAY.lower(): "WrappedTokenGatewayV3 Arbitrum",
     ARB_METABRIDGE.lower(): "MetaBridge Arbitrum",
     ARB_UNVERIFIED_HELPER.lower(): "Unverified helper contract",
+    ARB_FROZEN_INTERMEDIARY.lower(): "Arbitrum seized/frozen wallet",
     CONSOLIDATION_WALLET.lower(): "Consolidation wallet",
     **TORNADO_AND_RAILGUN,
     **CEX_WALLETS,
@@ -297,13 +299,61 @@ def main() -> None:
             }
         )
 
+    arb_frozen_address = Web3.to_checksum_address(ARB_FROZEN_INTERMEDIARY)
+    arb_frozen_txs = explorer_txlist(ARBITRUM_EXPLORER_API, ARB_FROZEN_INTERMEDIARY, ARBITRUM_START_BLOCK)
+    arb_frozen_incoming = [
+        tx
+        for tx in arb_frozen_txs
+        if tx.get("to", "").lower() == ARB_FROZEN_INTERMEDIARY.lower() and tx.get("isError") == "0"
+    ]
+    arb_frozen_outgoing = [
+        tx
+        for tx in arb_frozen_txs
+        if tx.get("from", "").lower() == ARB_FROZEN_INTERMEDIARY.lower() and tx.get("isError") == "0"
+    ]
+    arb_frozen_wallet = {
+        "address": ARB_FROZEN_INTERMEDIARY,
+        "native_balance": float(arb_w3.from_wei(arb_w3.eth.get_balance(arb_frozen_address), "ether")),
+        "nonce": arb_w3.eth.get_transaction_count(arb_frozen_address),
+        "incoming_count": len(arb_frozen_incoming),
+        "outgoing_count": len(arb_frozen_outgoing),
+        "code_len": len(arb_w3.eth.get_code(arb_frozen_address)),
+        "status": "seized_or_frozen_custody_wallet" if arb_frozen_incoming else "inactive",
+        "latest_incoming_tx": (
+            {
+                "tx_hash": arb_frozen_incoming[-1]["hash"],
+                "from": arb_frozen_incoming[-1]["from"],
+                "value_eth": int(arb_frozen_incoming[-1]["value"]) / 1e18,
+                "block_number": int(arb_frozen_incoming[-1]["blockNumber"]),
+                "timestamp": int(arb_frozen_incoming[-1]["timeStamp"]),
+            }
+            if arb_frozen_incoming
+            else None
+        ),
+    }
+    csv_rows.append(
+        {
+            "chain": "arbitrum",
+            "address": ARB_FROZEN_INTERMEDIARY,
+            "status": arb_frozen_wallet["status"],
+            "native_balance": arb_frozen_wallet["native_balance"],
+            "nonce": arb_frozen_wallet["nonce"],
+            "direct_cashout_signal_count": 0,
+        }
+    )
+
     summary = {
         "consolidation_wallets": consolidation,
+        "arb_frozen_intermediary_wallet": arb_frozen_wallet,
         "totals": {
             "parked_eth_mainnet": consolidation["ethereum"]["native_balance"],
             "parked_eth_arbitrum": consolidation["arbitrum"]["native_balance"],
             "parked_eth_combined": consolidation["ethereum"]["native_balance"]
             + consolidation["arbitrum"]["native_balance"],
+            "frozen_eth_arbitrum": arb_frozen_wallet["native_balance"],
+            "tracked_eth_combined": consolidation["ethereum"]["native_balance"]
+            + consolidation["arbitrum"]["native_balance"]
+            + arb_frozen_wallet["native_balance"],
             "open_aave_collateral_mainnet_rseth": float(
                 sum(Decimal(str(row["ethereum"]["token_balances"]["aEthrsETH"])) for row in per_wallet)
             ),
@@ -332,8 +382,11 @@ def main() -> None:
         ),
         "conclusion": (
             "No direct Tornado, Railgun, or labeled CEX deposits were found from the seven first-hop wallets "
-            "or the two consolidation wallets. Most extracted ETH remains parked in the consolidation wallets, "
-            "while a large share of rsETH remains posted as Aave collateral on Ethereum and Arbitrum."
+            "or the tracked post-exploit holding wallets. The Ethereum-side ETH remains parked in the "
+            "mainnet consolidation wallet, while the Arbitrum-side ETH was moved out of the attacker "
+            "consolidation wallet into 0x0000000000000000000000000000000000000da0, a custody pattern "
+            "consistent with the publicly reported Arbitrum freeze/seizure action. A large share of rsETH "
+            "remains posted as Aave collateral on Ethereum and Arbitrum."
         ),
     }
 

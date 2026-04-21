@@ -71,7 +71,7 @@ def build_wallet_table(current: dict[str, Any]) -> str:
     for wallet in current["wallets"]:
         rows.append(
             [
-                short_addr(wallet["address"]),
+                wallet["address"],
                 fmt_amount(wallet["ethereum"]["token_balances"]["aEthrsETH"]),
                 fmt_amount(wallet["ethereum"]["token_balances"]["varDebtWETH"]),
                 fmt_amount(wallet["arbitrum"]["token_balances"]["aArbrsETH"]),
@@ -97,13 +97,18 @@ def build_report() -> str:
     decodes = load_json(FLOWS_DIR / "money_flow_decodes.json")
     cluster = load_json(FLOWS_DIR / "cluster_summary.json")
 
-    generated_at = datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S UTC")
+    generated_dt = datetime.now(UTC)
+    generated_at = generated_dt.strftime("%Y-%m-%d %H:%M:%S UTC")
+    as_of_date = generated_dt.strftime("%B %-d, %Y")
     summary = current["summary"]
     totals = summary["totals"]
+    eth_consolidation = summary["consolidation_wallets"]["ethereum"]
+    arb_consolidation = summary["consolidation_wallets"]["arbitrum"]
+    arb_frozen = summary["arb_frozen_intermediary_wallet"]
     meta = decodes["arbitrum_metabridge_exit"]
     eth_bridge = decodes["ethereum_lzmulticall_bridge"]
 
-    combined_parked = totals["parked_eth_combined"]
+    combined_parked = totals["tracked_eth_combined"]
     combined_collateral = totals["open_aave_collateral_mainnet_rseth"] + totals["open_aave_collateral_arbitrum_rseth"]
     combined_debt = totals["open_aave_debt_mainnet_weth"] + totals["open_aave_debt_arbitrum_weth"]
 
@@ -131,17 +136,19 @@ def build_report() -> str:
         "## Bottom Line",
         "",
         (
-            f"As of April 20, 2026, we do not see evidence that the attacker cluster has already cashed out the bulk "
+            f"As of {as_of_date}, we do not see evidence that the attacker cluster has already cashed out the bulk "
             f"of the Kelp rsETH exploit through a labeled CEX, Tornado Cash, or Railgun path. The dominant pattern is "
-            f"still-open Aave positions plus parked native ETH in the two consolidation wallets, not final exit."
+            f"split custody rather than a clean market exit: still-open Aave positions, an attacker-controlled ETH "
+            f"bucket on Ethereum, and a large Arbitrum ETH bucket that now appears seized or frozen by Arbitrum."
         ),
         "",
         (
-            f"The strongest current-state totals are: {fmt_amount(combined_parked)} ETH parked in the Ethereum and "
-            f"Arbitrum consolidation wallets, {fmt_amount(combined_collateral)} rsETH still posted as Aave collateral, "
-            f"and {fmt_amount(combined_debt)} WETH still open as Aave debt. The current-status scan found "
-            f"{summary['direct_cashout_signal_count']} direct mixer/CEX signals across the seven first-hop wallets and "
-            f"the two consolidation wallets."
+            f"The strongest current-state totals are: {fmt_amount(combined_parked)} ETH tracked across the mainnet "
+            f"consolidation wallet, the dust remainder in the Arbitrum consolidation wallet, and the Arbitrum frozen "
+            f"intermediary wallet; {fmt_amount(combined_collateral)} rsETH still posted as Aave collateral; and "
+            f"{fmt_amount(combined_debt)} WETH still open as Aave debt. The current-status scan found "
+            f"{summary['direct_cashout_signal_count']} direct mixer/CEX signals across the seven first-hop wallets, "
+            f"the consolidation wallets, and the new frozen intermediary."
         ),
         "",
         (
@@ -160,14 +167,19 @@ def build_report() -> str:
             ["Bucket", "Amount", "What It Means"],
             [
                 [
-                    "Parked ETH on Ethereum",
+                    "Ethereum consolidation wallet",
                     fmt_amount(totals["parked_eth_mainnet"]),
-                    "Mainnet consolidation wallet `0x5d3919...` still has nonce 0 and no outbound txs.",
+                    f"{eth_consolidation['address']} still has nonce {eth_consolidation['nonce']} and no outbound txs.",
                 ],
                 [
-                    "Parked ETH on Arbitrum",
+                    "Arbitrum consolidation wallet remainder",
                     fmt_amount(totals["parked_eth_arbitrum"]),
-                    "Arbitrum consolidation wallet `0x5d3919...` also still has nonce 0 and no outbound txs.",
+                    f"{arb_consolidation['address']} now has nonce {arb_consolidation['nonce']} after sending its ETH onward.",
+                ],
+                [
+                    "Arbitrum seized/frozen wallet",
+                    fmt_amount(totals["frozen_eth_arbitrum"]),
+                    f"{arb_frozen['address']} now holds the transferred Arbitrum ETH; public reporting describes it as the intermediary frozen wallet, and its on-chain footprint is code length {arb_frozen['code_len']}, nonce {arb_frozen['nonce']}.",
                 ],
                 [
                     "Open Aave collateral on Ethereum",
@@ -192,6 +204,29 @@ def build_report() -> str:
             ],
         ),
         "",
+        "## Arbitrum Seizure Status",
+        "",
+        (
+            f"The most important new development is a confirmed Arbitrum transfer out of the attacker consolidation wallet. "
+            f"At `2026-04-21 03:35:08 UTC`, tx "
+            f"`0x5618044241dade84af6c41b7d84496dc9823700f98b79751e257608dac570f6b` moved "
+            f"`30,765.667401709008927568 ETH` from `{arb_consolidation['address']}` to "
+            f"`{arb_frozen['address']}`."
+        ),
+        "",
+        (
+            f"Public reporting on April 21, 2026 described this destination as the intermediary frozen wallet used in "
+            f"the Arbitrum security response. The on-chain pattern matches that description: the source wallet now holds "
+            f"only `0.000099578656 ETH`, while the destination wallet holds `{fmt_amount(arb_frozen['native_balance'], 12)} ETH`, "
+            f"has exactly one transaction in its history, zero contract code, and nonce 0."
+        ),
+        "",
+        (
+            f"Our working interpretation is therefore that the `30,765.667401709008927568 ETH` on Arbitrum is no longer "
+            f"ordinary attacker-controlled float. It appears seized or frozen pending Arbitrum governance follow-up, "
+            f"whereas the Ethereum-side consolidation wallet remains attacker-controlled absent a comparable intervention."
+        ),
+        "",
         "## Wallet State",
         "",
         build_wallet_table(current),
@@ -208,7 +243,7 @@ def build_report() -> str:
         ),
         "",
         (
-            f"2. Arbitrum MetaBridge example: tx `{meta['tx_hash']}` at {meta['timestamp_utc']}` is a verified "
+            f"2. Arbitrum MetaBridge example: tx `{meta['tx_hash']}` at {meta['timestamp_utc']} is a verified "
             f"`MetaBridge.bridge(\"{meta['top_level']['adapter_id']}\", ETH, {fmt_amount(meta['top_level']['amount_eth'])}, bytes)` "
             f"call from `0x1b748...`. The bridge stack resolves on-chain to `MetaBridge -> spender -> adapter -> MayanForwarder2`."
         ),
@@ -240,20 +275,22 @@ def build_report() -> str:
         ),
         "",
         (
-            f"6. Destination-side check: the first-hop wallet `0x1b748...` has only two relevant mainnet token-transfer "
+            f"6. Destination-side check: the first-hop wallet `0x1B748B680373a1dd70A2319261328cAb2a6F644c` has only two relevant mainnet token-transfer "
             f"records after the exploit, both related to its earlier rsETH bridge in/out, and we did not find a direct "
-            f"mainnet token receipt from this MetaBridge leg into either `0x1b748...` or the main consolidation wallet "
-            f"`0x5d3919...`. We also did not find an exact `1,168.362944 USDC` token-transfer row on the mainnet "
+            f"mainnet token receipt from this MetaBridge leg into either `0x1B748B680373a1dd70A2319261328cAb2a6F644c` "
+            f"or the main consolidation wallet `{eth_consolidation['address']}`. We also did not find an exact `1,168.362944 USDC` token-transfer row on the mainnet "
             f"`FastMCTP` address. That keeps the final landing point of this small leg open."
         ),
         "",
         "## Assessment",
         "",
         (
-            f"The cleanest answer to 'where is the money now?' is: mostly still in the attacker system, not obviously cashed out. "
-            f"The big buckets are the two parked ETH wallets and the still-open Aave collateral/debt structure. The only confirmed "
-            f"non-trivial exit-style route we found is the {fmt_amount(meta['top_level']['amount_eth'])} ETH Mayan/Circle leg, and "
-            f"even that one is only confirmed up to a Circle burn toward Ethereum, not to a final attacker-owned spend destination."
+            f"The cleanest answer to 'where is the money now?' is: mostly still in traceable, non-mixer form, not obviously "
+            f"cashed out, but split across very different custody states. The big buckets are the attacker-controlled "
+            f"Ethereum consolidation wallet `{eth_consolidation['address']}`, the apparently seized/frozen Arbitrum wallet "
+            f"`{arb_frozen['address']}`, and the still-open Aave collateral/debt structure. The only confirmed non-trivial "
+            f"exit-style route we found is the {fmt_amount(meta['top_level']['amount_eth'])} ETH Mayan/Circle leg, and even "
+            f"that one is only confirmed up to a Circle burn toward Ethereum, not to a final attacker-owned spend destination."
         ),
         "",
         (

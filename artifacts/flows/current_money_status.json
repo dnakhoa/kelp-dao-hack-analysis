@@ -32,7 +32,7 @@
         "token_balances": {
           "rsETH": 0.0,
           "aArbrsETH": 8000.0,
-          "varDebtArbWETH": 7880.52915275542
+          "varDebtArbWETH": 7880.866069066347
         },
         "tx_summary": {
           "outgoing_count": 9,
@@ -115,14 +115,14 @@
       "status": "mainnet_aave_position_still_open",
       "ethereum": {
         "address": "0x1f4c1c2e610f089d6914c4448e6f21cb0db3adef",
-        "native_balance": 0.010663382470942905,
+        "native_balance": 0.010663485470942905,
         "nonce": 11,
         "token_balances": {
           "rsETH": 0.0,
           "WETH": 0.0,
           "wstETH": 0.0,
-          "aEthrsETH": 53000.000000237254,
-          "varDebtWETH": 52460.903838900136
+          "aEthrsETH": 53000.00000030119,
+          "varDebtWETH": 52464.640913030606
         },
         "tx_summary": {
           "outgoing_count": 11,
@@ -268,8 +268,8 @@
           "rsETH": 0.0,
           "WETH": 0.0,
           "wstETH": 0.0,
-          "aEthrsETH": 400.0000000017855,
-          "varDebtWETH": 394.06858271945623
+          "aEthrsETH": 400.00000000226805,
+          "varDebtWETH": 394.0966618555738
         },
         "tx_summary": {
           "outgoing_count": 8,
@@ -332,7 +332,7 @@
         "token_balances": {
           "rsETH": 8.1905225048e-08,
           "aArbrsETH": 1024.428942918095,
-          "varDebtArbWETH": 28.68938968003515
+          "varDebtArbWETH": 28.690615964755057
         },
         "tx_summary": {
           "outgoing_count": 24,
@@ -434,7 +434,7 @@
       "status": "arbitrum_aave_position_still_open",
       "ethereum": {
         "address": "0xbb6a6006eb71205e977eceb19fcad1c8d631c787",
-        "native_balance": 0.02066733069793004,
+        "native_balance": 0.020667334697930043,
         "nonce": 8,
         "token_balances": {
           "rsETH": 0.0,
@@ -482,7 +482,7 @@
         "token_balances": {
           "rsETH": 0.0,
           "aArbrsETH": 770.0,
-          "varDebtArbWETH": 758.5006245846502
+          "varDebtArbWETH": 758.5330462721889
         },
         "tx_summary": {
           "outgoing_count": 5,
@@ -602,7 +602,7 @@
         "token_balances": {
           "rsETH": 0.0,
           "aArbrsETH": 9299.0,
-          "varDebtArbWETH": 4309.236975200287
+          "varDebtArbWETH": 4309.421175238763
         },
         "tx_summary": {
           "outgoing_count": 22,
@@ -831,7 +831,7 @@
         "token_balances": {
           "rsETH": 0.0,
           "aArbrsETH": 4500.0,
-          "varDebtArbWETH": 4432.797516477531
+          "varDebtArbWETH": 4432.98699394313
         },
         "tx_summary": {
           "outgoing_count": 7,
@@ -903,7 +903,7 @@
       "status": "arbitrum_aave_position_still_open",
       "ethereum": {
         "address": "0xeba786c9517a4823a5cfd9c72e4e80bf8168129b",
-        "native_balance": 0.010668475392589603,
+        "native_balance": 0.010668479392589605,
         "nonce": 17,
         "token_balances": {
           "rsETH": 6.25676946836e-07,
@@ -951,7 +951,7 @@
         "token_balances": {
           "rsETH": 0.0,
           "aArbrsETH": 12573.795184999999,
-          "varDebtArbWETH": 12386.013418508857
+          "varDebtArbWETH": 12386.542851766906
         },
         "tx_summary": {
           "outgoing_count": 5,
@@ -1013,30 +1013,48 @@
     "consolidation_wallets": {
       "ethereum": {
         "address": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
-        "native_balance": 75700.76839719435,
+        "native_balance": 75700.76840935953,
         "nonce": 0,
         "outgoing_count": 0,
         "status": "still_parked"
       },
       "arbitrum": {
         "address": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
-        "native_balance": 30765.66750170901,
-        "nonce": 0,
-        "outgoing_count": 0,
-        "status": "still_parked"
+        "native_balance": 9.9578656e-05,
+        "nonce": 1,
+        "outgoing_count": 1,
+        "status": "has_outgoing_activity"
+      }
+    },
+    "arb_frozen_intermediary_wallet": {
+      "address": "0x0000000000000000000000000000000000000da0",
+      "native_balance": 30765.667401709008,
+      "nonce": 0,
+      "incoming_count": 1,
+      "outgoing_count": 0,
+      "code_len": 0,
+      "status": "seized_or_frozen_custody_wallet",
+      "latest_incoming_tx": {
+        "tx_hash": "0x5618044241dade84af6c41b7d84496dc9823700f98b79751e257608dac570f6b",
+        "from": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+        "value_eth": 30765.667401709008,
+        "block_number": 454686044,
+        "timestamp": 1776742508
       }
     },
     "totals": {
-      "parked_eth_mainnet": 75700.76839719435,
-      "parked_eth_arbitrum": 30765.66750170901,
-      "parked_eth_combined": 106466.43589890335,
-      "open_aave_collateral_mainnet_rseth": 53400.00000023904,
-      "open_aave_debt_mainnet_weth": 52854.97242161959,
+      "parked_eth_mainnet": 75700.76840935953,
+      "parked_eth_arbitrum": 9.9578656e-05,
+      "parked_eth_combined": 75700.76850893818,
+      "frozen_eth_arbitrum": 30765.667401709008,
+      "tracked_eth_combined": 106466.4359106472,
+      "open_aave_collateral_mainnet_rseth": 53400.00000030346,
+      "open_aave_debt_mainnet_weth": 52858.73757488618,
       "open_aave_collateral_arbitrum_rseth": 36167.224127918096,
-      "open_aave_debt_arbitrum_weth": 29795.76707720678
+      "open_aave_debt_arbitrum_weth": 29797.04075225209
     },
     "direct_cashout_signal_count": 0,
     "metabridge_outgoing_count": 1,
-    "conclusion": "No direct Tornado, Railgun, or labeled CEX deposits were found from the seven first-hop wallets or the two consolidation wallets. Most extracted ETH remains parked in the consolidation wallets, while a large share of rsETH remains posted as Aave collateral on Ethereum and Arbitrum."
+    "conclusion": "No direct Tornado, Railgun, or labeled CEX deposits were found from the seven first-hop wallets or the tracked post-exploit holding wallets. The Ethereum-side ETH remains parked in the mainnet consolidation wallet, while the Arbitrum-side ETH was moved out of the attacker consolidation wallet into 0x0000000000000000000000000000000000000da0, a custody pattern consistent with the publicly reported Arbitrum freeze/seizure action. A large share of rsETH remains posted as Aave collateral on Ethereum and Arbitrum."
   }
 }
