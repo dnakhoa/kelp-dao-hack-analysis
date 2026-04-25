@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-04-21 02:15:25 UTC",
+  "generated_at_utc": "2026-04-22 03:58:19 UTC",
   "ethereum_lzmulticall_bridge": {
     "tx_hash": "0xb4572affd2f6c85bb5ca2839dfb6e0832568ac2750ebb312d461fd40537d8a00",
     "block_number": 24908324,
@@ -219,6 +219,118 @@
           "to": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
           "token_symbol": "ETH",
           "amount_raw": "52440676111351964954319"
+        },
+        {
+          "timestamp_utc": "2026-04-21 04:43:35 UTC",
+          "tx_hash": "0xc43b1b6b92b1743e380fab85f77ac4829167dd2e959fecac1a25a1c43f8154bf",
+          "from": "0x0e7672c838a3699Ac7875ba6578CEeDEA93c0eF1",
+          "to": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
+          "token_symbol": "USDT",
+          "amount_raw": "14000"
+        },
+        {
+          "timestamp_utc": "2026-04-21 07:44:59 UTC",
+          "tx_hash": "0xfd69f6792d5aa48bbfb7b4a479e4f5510bc400498538bc2e68bc5af47dfa2093",
+          "from": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
+          "to": "0xF9802c5EB6b972Ba686aFa7CA615910Ea8310b85",
+          "token_symbol": "ETH",
+          "amount_raw": "25000000000000000000000"
+        },
+        {
+          "timestamp_utc": "2026-04-21 07:44:59 UTC",
+          "tx_hash": "0xfd69f6792d5aa48bbfb7b4a479e4f5510bc400498538bc2e68bc5af47dfa2093",
+          "from": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
+          "to": "0xABc82C8975c922E5aa836b4AFd36FAD4511A65b8",
+          "token_symbol": "ETH",
+          "amount_raw": "50700000000000000000000"
+        },
+        {
+          "timestamp_utc": "2026-04-21 08:01:23 UTC",
+          "tx_hash": "0xd9786e9005c34bb179c71c8a9d7a94f3046e770f7fbfe0a6bdf49f9fe702c50b",
+          "from": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
+          "to": "0xAbc760cDb366e9dcF79899c7a374FBF7A41A65B8",
+          "token_symbol": "ETH",
+          "amount_raw": "768187182747193076"
+        },
+        {
+          "timestamp_utc": "2026-04-21 08:41:35 UTC",
+          "tx_hash": "0x8f9722d40a8f70e939baa13347bf810a127672d4224174bbc2e56e3bf3b87b93",
+          "from": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
+          "to": "0xAbc760cDb366e9dcF79899c7a374FBF7A41A65B8",
+          "token_symbol": "ETH",
+          "amount_raw": "768187182747193076"
+        },
+        {
+          "timestamp_utc": "2026-04-21 08:42:23 UTC",
+          "tx_hash": "0x3fa7611f111e2208cc83d2179caca409dec2114b9047e638e52ca3f64e96be54",
+          "from": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
+          "to": "0xF98eebefE89aD642B18D71C6182eabf239310B85",
+          "token_symbol": "ETH",
+          "amount_raw": "25000000000000000000000"
+        },
+        {
+          "timestamp_utc": "2026-04-21 09:20:23 UTC",
+          "tx_hash": "0xf075c8f8f9585b6e0ed413740e5ea8211ced36a11b3cc8d052483a12c20324cd",
+          "from": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
+          "to": "0xAbc760cDb366e9dcF79899c7a374FBF7A41A65B8",
+          "token_symbol": "ETH",
+          "amount_raw": "768187182747193076"
+        },
+        {
+          "timestamp_utc": "2026-04-21 09:21:59 UTC",
+          "tx_hash": "0xb376f664072ea5933eb780b1e3acdf70c66ef6ebbfd7421790797244e413c442",
+          "from": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
+          "to": "0xAbc760cDb366e9dcF79899c7a374FBF7A41A65B8",
+          "token_symbol": "ETH",
+          "amount_raw": "768187182747193076"
+        },
+        {
+          "timestamp_utc": "2026-04-21 09:26:59 UTC",
+          "tx_hash": "0x9a4f2d8e6a1a6bf93fe9c7bd3195d0b5792e27627e403408aaccddb19510f120",
+          "from": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
+          "to": "0xAbc760cDb366e9dcF79899c7a374FBF7A41A65B8",
+          "token_symbol": "ETH",
+          "amount_raw": "768187182747193076"
+        },
+        {
+          "timestamp_utc": "2026-04-21 09:27:59 UTC",
+          "tx_hash": "0xf2aab273460abcf39b1520718321edd4132ea3db985ac69d6a88cc58ea8bd129",
+          "from": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
+          "to": "0xF98eebefE89aD642B18D71C6182eabf239310B85",
+          "token_symbol": "ETH",
+          "amount_raw": "25000000000000000000000"
+        },
+        {
+          "timestamp_utc": "2026-04-21 09:31:59 UTC",
+          "tx_hash": "0x3e90abda42be862e2c45fa3a8580c119543ab8a69f959983758c8663d8e914cb",
+          "from": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
+          "to": "0xAbc760cDb366e9dcF79899c7a374FBF7A41A65B8",
+          "token_symbol": "ETH",
+          "amount_raw": "768187182747193076"
+        },
+        {
+          "timestamp_utc": "2026-04-21 09:32:11 UTC",
+          "tx_hash": "0xa4aff8e54560f22fa326bc8bfbbe5eebe8c7727180e88f7ec0217afff6325f68",
+          "from": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
+          "to": "0xF98eebefE89aD642B18D71C6182eabf239310B85",
+          "token_symbol": "ETH",
+          "amount_raw": "25000000000000000000000"
+        },
+        {
+          "timestamp_utc": "2026-04-21 09:34:35 UTC",
+          "tx_hash": "0x4507b0e9d1ea7f4c16145d4bad0537a1ec3061f378dada9ab4ef2c77719134e4",
+          "from": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
+          "to": "0xAbc760cDb366e9dcF79899c7a374FBF7A41A65B8",
+          "token_symbol": "ETH",
+          "amount_raw": "768187182747193076"
+        },
+        {
+          "timestamp_utc": "2026-04-21 09:35:11 UTC",
+          "tx_hash": "0x31d2f8f9dd1117ad82310fa2fce932842ae5603b60edc6a54d74a84321581551",
+          "from": "0x5d3919F12bCc35c26Eee5F8226A9bee90c257Ccc",
+          "to": "0xF98eebefE89aD642B18D71C6182eabf239310B85",
+          "token_symbol": "ETH",
+          "amount_raw": "25000000000000000000000"
         }
       ],
       "assessment": "No exact mainnet FastMCTP token transfer with the same 1,168.362944 USDC amount was identified, and no direct receipt from this path was found in the first-hop wallet or the main consolidation wallet."

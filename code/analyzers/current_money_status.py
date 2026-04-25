@@ -342,6 +342,16 @@ def main() -> None:
         }
     )
 
+    if consolidation["ethereum"]["outgoing_count"] == 0:
+        ethereum_sentence = (
+            "The Ethereum-side ETH remains parked in the mainnet consolidation wallet."
+        )
+    else:
+        ethereum_sentence = (
+            "The Ethereum-side ETH is no longer parked in the mainnet consolidation wallet and has moved into "
+            "fresh mainnet split wallets for onward distribution."
+        )
+
     summary = {
         "consolidation_wallets": consolidation,
         "arb_frozen_intermediary_wallet": arb_frozen_wallet,
@@ -382,8 +392,9 @@ def main() -> None:
         ),
         "conclusion": (
             "No direct Tornado, Railgun, or labeled CEX deposits were found from the seven first-hop wallets "
-            "or the tracked post-exploit holding wallets. The Ethereum-side ETH remains parked in the "
-            "mainnet consolidation wallet, while the Arbitrum-side ETH was moved out of the attacker "
+            "or the tracked post-exploit holding wallets. "
+            + ethereum_sentence
+            + " The Arbitrum-side ETH was moved out of the attacker "
             "consolidation wallet into 0x0000000000000000000000000000000000000da0, a custody pattern "
             "consistent with the publicly reported Arbitrum freeze/seizure action. A large share of rsETH "
             "remains posted as Aave collateral on Ethereum and Arbitrum."

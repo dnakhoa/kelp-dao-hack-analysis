@@ -96,6 +96,7 @@ def build_report() -> str:
     current = load_json(FLOWS_DIR / "current_money_status.json")
     decodes = load_json(FLOWS_DIR / "money_flow_decodes.json")
     cluster = load_json(FLOWS_DIR / "cluster_summary.json")
+    eth_exit = load_json(FLOWS_DIR / "ethereum_exit_branch.json")
 
     generated_dt = datetime.now(UTC)
     generated_at = generated_dt.strftime("%Y-%m-%d %H:%M:%S UTC")
@@ -105,10 +106,16 @@ def build_report() -> str:
     eth_consolidation = summary["consolidation_wallets"]["ethereum"]
     arb_consolidation = summary["consolidation_wallets"]["arbitrum"]
     arb_frozen = summary["arb_frozen_intermediary_wallet"]
+    root_wallet = eth_exit["root_wallet"]
+    first_split_wallets = eth_exit["first_split_wallets"]
+    active_distribution_wallet = eth_exit["active_distribution_wallet"]
+    staged_split_wallet = eth_exit["staged_split_wallet"]
+    second_hop_wallets = eth_exit["second_hop_wallets"]
+    thorchain_btc_swap_activity = eth_exit["thorchain_btc_swap_activity"]
+    umbra_activity = eth_exit["umbra_activity"]
     meta = decodes["arbitrum_metabridge_exit"]
     eth_bridge = decodes["ethereum_lzmulticall_bridge"]
 
-    combined_parked = totals["tracked_eth_combined"]
     combined_collateral = totals["open_aave_collateral_mainnet_rseth"] + totals["open_aave_collateral_arbitrum_rseth"]
     combined_debt = totals["open_aave_debt_mainnet_weth"] + totals["open_aave_debt_arbitrum_weth"]
 
@@ -123,10 +130,42 @@ def build_report() -> str:
 
     evidence_lines = [
         f"`artifacts/flows/current_money_status.json`",
+        f"`artifacts/flows/ethereum_exit_branch.json`",
         f"`artifacts/flows/money_flow_decodes.json`",
         f"`artifacts/flows/flow_edges.json`",
         f"`artifacts/flows/cluster_summary.json`",
     ]
+
+    second_hop_table = md_table(
+        ["Wallet", "Current Balance", "Funded From", "Current Status"],
+        [
+            [
+                wallet["address"],
+                fmt_amount(wallet["native_balance"]),
+                fmt_amount(wallet["funded_from_split_wallet_eth"]),
+                "No outgoing txs yet; looks like fresh parking wallet.",
+            ]
+            for wallet in second_hop_wallets
+        ],
+    )
+
+    first_split_table = md_table(
+        ["Wallet", "Funded From Root", "Current Balance", "Nonce", "Role"],
+        [
+            [
+                wallet["address"],
+                fmt_amount(wallet["funded_from_root_eth"]),
+                fmt_amount(wallet["native_balance"]),
+                str(wallet["nonce"]),
+                (
+                    "Active distribution branch"
+                    if active_distribution_wallet and wallet["address"].lower() == active_distribution_wallet["address"].lower()
+                    else "Intermediate split wallet"
+                ),
+            ]
+            for wallet in first_split_wallets
+        ],
+    )
 
     lines = [
         "# rsETH Money Flow Status",
@@ -138,17 +177,28 @@ def build_report() -> str:
         (
             f"As of {as_of_date}, we do not see evidence that the attacker cluster has already cashed out the bulk "
             f"of the Kelp rsETH exploit through a labeled CEX, Tornado Cash, or Railgun path. The dominant pattern is "
-            f"split custody rather than a clean market exit: still-open Aave positions, an attacker-controlled ETH "
-            f"bucket on Ethereum, and a large Arbitrum ETH bucket that now appears seized or frozen by Arbitrum."
+            f"split custody plus an active Ethereum exit attempt: still-open Aave positions, a large Arbitrum ETH bucket "
+            f"that now appears seized or frozen by Arbitrum, and a freshly split mainnet branch where one path is being "
+            f"re-parked while another is dispersing into THORChain-style BTC swap flows."
         ),
         "",
         (
-            f"The strongest current-state totals are: {fmt_amount(combined_parked)} ETH tracked across the mainnet "
-            f"consolidation wallet, the dust remainder in the Arbitrum consolidation wallet, and the Arbitrum frozen "
-            f"intermediary wallet; {fmt_amount(combined_collateral)} rsETH still posted as Aave collateral; and "
-            f"{fmt_amount(combined_debt)} WETH still open as Aave debt. The current-status scan found "
-            f"{summary['direct_cashout_signal_count']} direct mixer/CEX signals across the seven first-hop wallets, "
-            f"the consolidation wallets, and the new frozen intermediary."
+            f"The old mainnet consolidation wallet no longer holds the attacker stash. It was emptied in three transfers, "
+            f"moving the full `75,700.768409 ETH` into fresh Ethereum split wallets. One of those branches now sits mostly "
+            f"in two new parking wallets holding {fmt_amount(sum(wallet['native_balance'] for wallet in second_hop_wallets))} ETH combined, "
+            f"while the active branch wallet `{active_distribution_wallet['address']}` still holds "
+            f"{fmt_amount(active_distribution_wallet['native_balance'])} ETH after already distributing "
+            f"{fmt_amount(active_distribution_wallet['distributed_eth'])} ETH onward."
+        ),
+        "",
+        (
+            f"The strongest live risk totals are still {fmt_amount(combined_collateral)} rsETH posted as Aave collateral, "
+            f"{fmt_amount(combined_debt)} WETH still open as Aave debt, and "
+            f"{fmt_amount(totals['frozen_eth_arbitrum'])} ETH sitting in the Arbitrum seized/frozen wallet. We still have "
+            f"{summary['direct_cashout_signal_count']} direct labeled mixer/CEX signals from the legacy attacker wallets, but "
+            f"the new Ethereum branch now shows {thorchain_btc_swap_activity['memo_tx_count']} THORChain-style BTC memo transactions "
+            f"totaling {fmt_amount(thorchain_btc_swap_activity['total_eth'])} ETH, plus "
+            f"{umbra_activity['tx_count']} direct Umbra sends totaling {fmt_amount(umbra_activity['total_eth'])} ETH."
         ),
         "",
         (
@@ -169,7 +219,22 @@ def build_report() -> str:
                 [
                     "Ethereum consolidation wallet",
                     fmt_amount(totals["parked_eth_mainnet"]),
-                    f"{eth_consolidation['address']} still has nonce {eth_consolidation['nonce']} and no outbound txs.",
+                    f"{eth_consolidation['address']} is now dust only; nonce {eth_consolidation['nonce']} and {eth_consolidation['outgoing_count']} outbound txs.",
+                ],
+                [
+                    "Ethereum active distribution wallet",
+                    fmt_amount(active_distribution_wallet["native_balance"]),
+                    f"{active_distribution_wallet['address']} received 25,000 ETH from the root wallet and has already fanned out {fmt_amount(active_distribution_wallet['distributed_eth'])} ETH across {active_distribution_wallet['unique_recipient_count']} recipients.",
+                ],
+                [
+                    "Ethereum parking wallet A",
+                    fmt_amount(second_hop_wallets[0]["native_balance"]),
+                    f"{second_hop_wallets[0]['address']} currently has nonce {second_hop_wallets[0]['nonce']} and no outgoing txs.",
+                ],
+                [
+                    "Ethereum parking wallet B",
+                    fmt_amount(second_hop_wallets[1]["native_balance"]),
+                    f"{second_hop_wallets[1]['address']} currently has nonce {second_hop_wallets[1]['nonce']} and no outgoing txs.",
                 ],
                 [
                     "Arbitrum consolidation wallet remainder",
@@ -204,6 +269,55 @@ def build_report() -> str:
             ],
         ),
         "",
+        "## New Ethereum Exit Activity",
+        "",
+        (
+            f"The mainnet picture changed sharply after the last snapshot. Between "
+            f"`{root_wallet['outgoing_transfers'][0]['timestamp_utc']}` and `{root_wallet['outgoing_transfers'][-1]['timestamp_utc']}`, "
+            f"the old Ethereum consolidation wallet `{root_wallet['address']}` was emptied from about "
+            f"`75,700.768409 ETH` to dust through three plain ETH transfers."
+        ),
+        "",
+        first_split_table,
+        "",
+        (
+            f"The `50,700.768187182747 ETH` branch first landed in `{staged_split_wallet['address']}` and was then split again "
+            f"into two fresh holding wallets. Those second-hop wallets still have no outgoing transactions, which makes them "
+            f"look like re-parking rather than immediate liquidation."
+        ),
+        "",
+        second_hop_table,
+        "",
+        (
+            f"The `25,000 ETH` branch behaved very differently. The active wallet `{active_distribution_wallet['address']}` "
+            f"started rapid fan-out immediately and now shows nonce {active_distribution_wallet['nonce']}, "
+            f"{active_distribution_wallet['outgoing_count']} outgoing transfers, and "
+            f"{fmt_amount(active_distribution_wallet['distributed_eth'])} ETH already sent onward, while still retaining "
+            f"{fmt_amount(active_distribution_wallet['native_balance'])} ETH."
+        ),
+        "",
+        (
+            f"The strongest new off-ramp signal is inside that fan-out branch: we found "
+            f"{thorchain_btc_swap_activity['memo_tx_count']} Ethereum transactions whose calldata contains THORChain-style "
+            f"swap memos targeting native Bitcoin `bc1...` payout addresses. Those memo transactions total "
+            f"{fmt_amount(thorchain_btc_swap_activity['total_eth'])} ETH across "
+            f"{thorchain_btc_swap_activity['unique_sender_count']} sending wallets and "
+            f"{thorchain_btc_swap_activity['unique_btc_destination_count']} distinct Bitcoin destination addresses."
+        ),
+        "",
+        (
+            f"We also confirmed direct Umbra activity on Ethereum. In the same fan-out branch, "
+            f"{umbra_activity['tx_count']} transactions sent a combined {fmt_amount(umbra_activity['total_eth'])} ETH to the "
+            f"Umbra contract `{umbra_activity['contract_address']}`. All of those hits use method id `0xbeb9addf`, which matches "
+            f"`sendEth(address,uint256,bytes32,bytes32)`."
+        ),
+        "",
+        (
+            f"That does not yet prove final settlement into spendable BTC for every leg, but it is much stronger than a generic "
+            f"shuffle pattern. It looks like a live off-ramp mix using THORChain-style BTC routing plus Umbra stealth-transfer "
+            f"infrastructure, not just passive parking."
+        ),
+        "",
         "## Arbitrum Seizure Status",
         "",
         (
@@ -224,7 +338,7 @@ def build_report() -> str:
         (
             f"Our working interpretation is therefore that the `30,765.667401709008927568 ETH` on Arbitrum is no longer "
             f"ordinary attacker-controlled float. It appears seized or frozen pending Arbitrum governance follow-up, "
-            f"whereas the Ethereum-side consolidation wallet remains attacker-controlled absent a comparable intervention."
+            f"whereas the Ethereum-side value remains in attacker-linked split wallets absent a comparable intervention."
         ),
         "",
         "## Wallet State",
@@ -286,23 +400,24 @@ def build_report() -> str:
         "",
         (
             f"The cleanest answer to 'where is the money now?' is: mostly still in traceable, non-mixer form, not obviously "
-            f"cashed out, but split across very different custody states. The big buckets are the attacker-controlled "
-            f"Ethereum consolidation wallet `{eth_consolidation['address']}`, the apparently seized/frozen Arbitrum wallet "
-            f"`{arb_frozen['address']}`, and the still-open Aave collateral/debt structure. The only confirmed non-trivial "
-            f"exit-style route we found is the {fmt_amount(meta['top_level']['amount_eth'])} ETH Mayan/Circle leg, and even "
-            f"that one is only confirmed up to a Circle burn toward Ethereum, not to a final attacker-owned spend destination."
+            f"cashed out, but split across very different custody states. The big buckets are the re-parked Ethereum split wallets "
+            f"`{second_hop_wallets[0]['address']}` and `{second_hop_wallets[1]['address']}`, the active ETH fan-out branch "
+            f"`{active_distribution_wallet['address']}`, the apparently seized/frozen Arbitrum wallet `{arb_frozen['address']}`, "
+            f"and the still-open Aave collateral/debt structure. The old Ethereum consolidation wallet is no longer the right place "
+            f"to look for the main stash."
         ),
         "",
         (
-            f"This means the cluster still looks more like an active position-management operation than a completed off-ramp. "
-            f"If we want to push this further, the next best step is destination-side Circle/Mayan message matching for "
-            f"`{meta['message_sent']['message_hash']}` and then tracing any follow-on settlement tx on Ethereum."
+            f"The cluster now looks like a mixed state: part re-parked, part seized, part still pledged on Aave, and part actively "
+            f"being pushed through what looks like ETH-to-BTC swap infrastructure. The next best step is destination-side settlement "
+            f"matching for the THORChain-style BTC memo branch, followed by the smaller Circle/Mayan leg `{meta['message_sent']['message_hash']}`."
         ),
         "",
         "## Evidence Files",
         "",
         "- `artifacts/flows/current_money_status.json`",
         "- `artifacts/flows/current_money_status.csv`",
+        "- `artifacts/flows/ethereum_exit_branch.json`",
         "- `artifacts/flows/money_flow_decodes.json`",
         "- `artifacts/flows/flow_edges.json`",
         "- `artifacts/flows/cluster_summary.json`",

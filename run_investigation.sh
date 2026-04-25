@@ -1,41 +1,45 @@
 #!/bin/bash
-# Run the canonical investigation pipeline in sequence.
+# Run the data-only canonical investigation pipeline in sequence.
 
 set -e
 
 # Activate venv
 source venv/bin/activate
 
-echo "=== Kelp rsETH / LayerZero / Aave Investigation ==="
+echo "=== Kelp rsETH / LayerZero / Aave Investigation (Data Only) ==="
 echo ""
 
-echo "[1/7] Decoding canonical exploit packet..."
+echo "[1/8] Decoding canonical exploit packet..."
 python code/decoders/canonical_packet.py
 echo ""
 
-echo "[2/7] Validating Unichain source evidence..."
+echo "[2/8] Validating Unichain source evidence..."
 python code/collectors/canonical_source_validation.py
 echo ""
 
-echo "[3/7] Extracting directional route security config..."
+echo "[3/8] Extracting directional route security config..."
 python code/collectors/canonical_routes.py
 echo ""
 
-echo "[4/7] Reconstructing attacker flows..."
+echo "[4/8] Reconstructing attacker flows..."
 python code/analyzers/canonical_flows.py
 echo ""
 
-echo "[5/7] Recomputing Aave scenario exposure..."
+echo "[5/8] Recomputing Aave scenario exposure..."
 python code/analyzers/canonical_lending.py
 echo ""
 
-echo "[6/7] Rendering forensic report..."
-python code/reporting/generate_incident_report.py
+echo "[6/8] Refreshing current money status..."
+python code/analyzers/current_money_status.py
 echo ""
 
-echo "[7/7] Running report QA..."
-python code/reporting/report_qa.py
+echo "[7/8] Decoding selected money-flow paths..."
+python code/analyzers/decode_money_flow_paths.py
+echo ""
+
+echo "[8/8] Tracking post-consolidation Ethereum exit branch..."
+python code/analyzers/track_eth_exit_branch.py
 echo ""
 
 echo "=== Investigation Complete ==="
-echo "Authoritative outputs saved to artifacts/ and REPORT_rsETH_Incident_2026.md"
+echo "Authoritative outputs saved under artifacts/"
